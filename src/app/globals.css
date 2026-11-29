@@ -124,6 +124,47 @@
   }
 }
 
+/*
+ * Story scene (PLAN.md §11.5 scene 3, the page's one big effect): the line fills and each stop
+ * fades in as it scrolls into view. Scroll-driven CSS only, transform / opacity only; where the
+ * browser lacks view timelines, or the visitor prefers reduced motion, everything is simply shown.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .story-line {
+      transform-origin: top;
+      animation: story-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 60%;
+    }
+    .story-stop {
+      animation: story-in linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 45%;
+    }
+  }
+}
+
+@keyframes story-fill {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes story-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 body:has(#ana-menu:popover-open) {
   overflow: hidden;
 }

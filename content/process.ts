@@ -10,8 +10,8 @@ export const processRaw: ProcessStep[] = [
       en: "I learn how the work runs today and where time gets lost.",
     },
     proof: {
-      tr: "Golden Börek: kasa tableti ve personel telefonları masada nasıl kullanılıyor, önce bu izlendi.",
-      en: "Golden Börek: how the till tablet and staff phones are used at the table was observed first.",
+      tr: "Golden Börek: iş, işletme sahibiyle yapılan ihtiyaç görüşmesiyle başladı.",
+      en: "Golden Börek: the work began with a needs interview with the owner.",
     },
   },
   {
@@ -34,8 +34,8 @@ export const processRaw: ProcessStep[] = [
       en: "I get the screen flow approved and share working versions during development.",
     },
     proof: {
-      tr: "Bu sitedeki her proje, siteden çıkmadan denenebilecek bir sürüm olarak yayında.",
-      en: "Every project on this site is published as a version you can try without leaving.",
+      tr: "Bu sitedeki canlı projeler, siteden çıkmadan önizleme penceresinde denenebiliyor.",
+      en: "The live projects on this site can be tried in the preview window without leaving.",
     },
   },
   {

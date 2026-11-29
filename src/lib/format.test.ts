@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatDate, formatMonthYear, formatNumber, formatYearRange } from "./format";
+import { formatDate, formatMonthYear, formatNumber, formatPeriod, formatYearRange } from "./format";
 
 describe("formatNumber", () => {
   it("uses the locale's grouping separator", () => {
@@ -29,5 +29,15 @@ describe("formatYearRange", () => {
     expect(formatYearRange(2024, 2026)).toBe("2024–2026");
     expect(formatYearRange(2026, 2026)).toBe("2026");
     expect(formatYearRange(2026, null)).toBe("2026–");
+  });
+});
+
+describe("formatPeriod", () => {
+  it("keeps the precision of the source", () => {
+    expect(formatPeriod("2024", "2026", "tr", "bugün")).toBe("2024–2026");
+    expect(formatPeriod("2026-07", "2026-08", "tr", "bugün")).toBe("Temmuz–Ağustos 2026");
+    expect(formatPeriod("2026-07", "2026-08", "en", "today")).toBe("July–August 2026");
+    expect(formatPeriod("2026", null, "tr", "bugün")).toBe("2026–bugün");
+    expect(formatPeriod("2026", "2026", "en", "today")).toBe("2026");
   });
 });
