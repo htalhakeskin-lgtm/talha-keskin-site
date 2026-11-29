@@ -9,7 +9,7 @@ const port = process.env.LHCI_PORT ?? "3000";
 const base = `http://localhost:${port}`;
 
 // Home page + one page per template (12 §2). Add list / detail / form pages as they are built.
-const paths = ["/", "/stil"];
+const paths = ["/tr", "/en/projects", "/tr/projeler/revnak", "/tr/hakkimda"];
 
 module.exports = {
   ci: {

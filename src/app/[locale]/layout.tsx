@@ -15,14 +15,15 @@ import { routing } from "@/i18n/routing";
 const plexSans = IBM_Plex_Sans({
   variable: "--font-plex-sans",
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
+  // One variable file instead of three weights (LCP: fewer font downloads, K-30).
+  weight: "variable",
   display: "swap",
 });
 
 const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500"],
+  weight: ["400"], // mono is only used at regular weight
   display: "swap",
 });
 

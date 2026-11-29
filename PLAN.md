@@ -590,6 +590,9 @@ Kapsam dışı maddeler [belgenin sonunda](#kapsam-dışı).
 | K-27 | 2026-11-29 | Hero görseli `loading="eager"` + `fetchPriority="high"` (Next 16'da `priority` kullanımdan kalktı); yer tutucular `scripts/gorsel/yer-tutucu.mjs` ile üretildi | BR-IMG-002 |
 | K-28 | 2026-11-29 | D-06 ve D-07 tek PR'da (canlıda detay sayfası olmadan kart bağlantısı 404 vermesin); filtre istemcide, sayfa statik kalır, JS'siz tam liste; filtre modülü Zod'suz (istemci paketi) | GK, performans |
 | K-29 | 2026-11-29 | D-08 + D-09 tek PR; önizleme penceresi yerel `<dialog>` + kendi bileşeni (shadcn Dialog / Toggle Group eklenmedi); liste kartında önizleme penceresi yok, önizleme detay sayfasında ve ana sayfa masasında ("siteden ayrılmadan" karşılanıyor); masa notları proje kazanımlarından numaralı (uydurma gereksinim kodu yok) | Bağımlılık eklememek, uydurma bilgi göstermemek |
+| K-30 | 2026-11-29 | IBM Plex Sans değişken tek dosya, Mono yalnızca 400 | LCP: daha az yazı tipi dosyası |
+| K-31 | 2026-11-29 | Analitik (Vercel Web Analytics) bu sürümde **açılmadı**: panelde etkinleştirme ve `@vercel/analytics` gerektiriyor; gizlilik metni "analitik yok" diyor. Paylaşım görseli yerleşik yazı tipiyle (Plex TTF eklenmedi). İkisi P2 | Gizlilik metninin gerçeği söylemesi; kapsam |
+| K-32 | 2026-11-29 | Yasal şablon (`content/yasal/`) kaldırıldı; gizlilik metni `content/legal/privacy.ts`'te sitenin gerçekte yaptıklarıyla yazıldı (hukuki inceleme yapılmadı) | Şablonun anlatmadığı / sitede olmayan işlemleri anlatmamak |
 
 **Değişiklik kaydı:**
 
@@ -622,3 +625,4 @@ Kullanıcının kapsam dışı bıraktığı ve plan sırasında bilerek dışar
 | Önizlemede yönetim panellerine demo hesapla giriş | Proje demolarında ayrı hesap kurmak bu projenin kapsamı değil; vitrin sayfaları önizlenir | P2 (proje başına) |
 | 3B / WebGL sahne, ses, imleç efektleri | Konsept dışı, performans ve erişilebilirlik | — |
 | Çerezli analitik / reklam pikselleri | Çerez bandı gerektirir | — |
+| Çerezsiz analitik (Vercel Web Analytics) ve ölçüm olayları | Panelde etkinleştirme gerektiriyor; gizlilik metni güncellenmeli (K-31) | P2 |

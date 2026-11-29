@@ -42,7 +42,6 @@ export function LocaleSwitcher({ target, label, text, className }: Props) {
       locale={target}
       hrefLang={target}
       lang={target}
-      aria-label={label}
       onClick={keepQuery}
       className={
         className ??
@@ -50,6 +49,8 @@ export function LocaleSwitcher({ target, label, text, className }: Props) {
       }
     >
       {text}
+      {/* WCAG 2.5.3: the accessible name starts with the visible text ("EN (Switch to English)"). */}
+      <span className="sr-only"> ({label})</span>
     </Link>
   );
 }

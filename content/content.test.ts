@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { me, projects, skills, story, workProcess } from "./index";
+import { privacySections } from "./legal/privacy";
 import type { Localized } from "./schema";
 
 /** Every { tr, en } object anywhere in a value. */
@@ -17,7 +18,7 @@ function localizedIn(value: unknown, path = "$"): [string, Localized][] {
 }
 
 describe("content (REQ-003)", () => {
-  const all = { me, projects, story, workProcess };
+  const all = { me, projects, story, workProcess, privacySections };
 
   it("BR-I18N-001: every localized field is filled in both languages", () => {
     const fields = localizedIn(all);

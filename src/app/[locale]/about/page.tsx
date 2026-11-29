@@ -3,11 +3,13 @@ import type { SkillGroupKey } from "@content/schema";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
+import { JsonLd } from "@/components/common/safe-html";
 import { CvDownload } from "@/components/cv-download";
 import { ProfilePhoto } from "@/components/profile-photo";
 import type { AppLocale } from "@/i18n/routing";
 import { formatPeriod, formatYearRange } from "@/lib/format";
-import { pageMetadata } from "@/lib/seo";
+import { personLd } from "@/lib/person-ld";
+import { jsonLd, localizedUrl, pageMetadata } from "@/lib/seo";
 
 /** SCR-004: about + CV (REQ-010). The second photo role lives here (BR-IMG-001). */
 export async function generateMetadata({
@@ -31,6 +33,14 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
 
   return (
     <div className="mx-auto max-w-content px-4 py-12 md:px-8 md:py-16">
+      <JsonLd
+        json={jsonLd({
+          "@type": "ProfilePage",
+          url: localizedUrl(locale, "/about"),
+          inLanguage: locale,
+          mainEntity: JSON.parse(personLd(locale)) as Record<string, unknown>,
+        })}
+      />
       <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
         <div className="lg:col-span-6">
           <p className="eyebrow">{t("eyebrow")}</p>

@@ -28,7 +28,11 @@
     "contact": "Contact",
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "newTab": "(opens in a new tab)"
+    "newTab": "(opens in a new tab)",
+    "copy": "Copy",
+    "copied": "E-mail address copied",
+    "copyLabel": "Copy the e-mail address",
+    "privacy": "Privacy"
   },
   "Home": {
     "eyebrow": "Full stack · {location}",
@@ -71,7 +75,8 @@
       "notes": "Spec notes",
       "note": "Note {n}",
       "more": "Project details"
-    }
+    },
+    "availability": "Status"
   },
   "NotFound": {
     "metaTitle": "Page not found",
@@ -168,5 +173,12 @@
     "live": "Live",
     "web": "Portfolio",
     "ongoing": "today"
+  },
+  "Privacy": {
+    "metaTitle": "Privacy",
+    "metaDescription": "What data this site processes: no forms, no analytics, only a language cookie.",
+    "eyebrow": "Privacy",
+    "title": "Privacy and cookie",
+    "updated": "Last updated: {date}"
   }
 }
