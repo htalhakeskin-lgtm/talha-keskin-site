@@ -92,7 +92,11 @@ export function ProjectGrid({ items, moreTech }: { items: readonly CardData[]; m
     <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item) => (
         <li key={item.slug}>
-          <ProjectCard project={item} moreTechLabel={(n) => moreTech.replace("#", String(n))} />
+          <ProjectCard
+            project={item}
+            headingLevel={2}
+            moreTechLabel={(n) => moreTech.replace("#", String(n))}
+          />
         </li>
       ))}
     </ul>

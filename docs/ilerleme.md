@@ -28,8 +28,8 @@
 | D-08 | Canlı önizleme: başlat düğmesi, masaüstü / telefon, pencere, zaman aşımı, yedek galeri, açıklamalı masa | N-04 · REQ-008 · BR-PRV-002…004 | M | P0 | ✅ | ✅ | preview.spec (5, sahte canlı site), headers.spec (frame-src) |
 | D-09 | Önizleme izinleri + görseller: `embed:check` (her köken), `gorsel:manifest` (adlandırma denetimi, EXIF temizliği, yer tutucu), `screenshots:projects` (yalnızca canlı, üstüne yazmaz). Kontrol listesi ve klasör kuralı belgeleri ✅ hazır | N-05 · REQ-009 · BR-PRV-001 · BR-IMG-005…007 | S | P0 | ✅ (8 canlı projenin 16 ekranı alındı) | n/a | embed-check.test (3); `embed:check` canlıda 7/7 ✅ |
 | D-10 | **CV**: hakkımda sayfası, yazdırma sayfası, `cv:pdf` betiği, dile göre indirme | X-PRT-07 · REQ-010 · SCR-004, SCR-007 · BR-CV-001…005 | M | P0 | ✅ (TR 126 KB · EN 100 KB, 2'şer sayfa) | ✅ | cv.spec (6) |
-| D-11 | İletişim (kopyala + mailto) + gizlilik sayfası + SEO katmanı (JSON-LD, OG, sitemap denetimi) | Z-12, N-06 · REQ-011 · SCR-005 | M | P0 | ⏳ | — | — |
-| D-12 | Müsaitlik satırı + cila (hareket, boş durumlar, mikro metin) | X-PRT-05 · REQ-012 | S | P1 | ⏳ | — | — |
+| D-11 | İletişim (kopyala + mailto) + gizlilik sayfası + SEO katmanı (JSON-LD, OG, sitemap denetimi) | Z-12, N-06 · REQ-011 · SCR-005 | M | P0 | ✅ (analitik ve Plex'li OG ertelendi, K-31) | ✅ | contact-seo.spec (4), content.test (gizlilik iki dilde) |
+| D-12 | Müsaitlik satırı + cila (hareket, boş durumlar, mikro metin) | X-PRT-05 · REQ-012 | S | P1 | ✅ | ✅ | contact-seo.spec, photo.spec (GK-14 ilk ekran) |
 
 Efor: P0 29 + P1 1 = 30 / 30.
 
@@ -79,6 +79,8 @@ Efor: P0 29 + P1 1 = 30 / 30.
 | 2026-11-29 | D-07 / detay 390 + 1440 | GK-08, GK-10 | Satır uzunluğu metin genişliğinde, numaralı kararlar mono vurguyla; dokunma hedefleri (breadcrumb, teknoloji çipi) ≥ 44 px | ✅ |
 | 2026-11-29 | D-10 / CV PDF | — | İlk üretilen PDF'te portfolyo adresi `localhost:3000` idi (yerel `.env.local` ile derlenmiş) | ✅ betik `localhost` görürse reddediyor; üretim adresiyle yeniden üretildi |
 | 2026-11-29 | D-10 / `/tr/hakkimda` 1440 + 390 | GK-03, GK-11 | İkinci fotoğraf ayrı dosya ve kırpım; deneyim listesi ile eğitim / yetkinlik sütunu farklı düzende | ✅ |
+| 2026-11-29 | D-11 / `/tr` 390 × 844 | GK-14 | Müsaitlik satırı birincil düğmeyi ilk ekranın altına itti (857 > 844 px) | ✅ satır düğmelerin altına, telefonda boşluklar sıkılaştı; ilk ekran testi eklendi |
+| 2026-11-29 | D-11 / Lighthouse | WCAG 2.5.3, 1.3.1 | Dil seçicinin erişilebilir adı görünen "TR"yi içermiyordu; liste kartları h1 → h3 atlıyordu | ✅ ad "TR (Türkçeye geç)", liste kartları h2 |
 | 2026-11-29 | D-02 / `/tr`, `/en` 390 + 1440 | GK-14, GK-15 | Dil seçici çerçeveli ikincil düğme (TR / EN, ≥ 44 px), hero'da tek birincil eylem; başlık tek satır | ✅ |
 
 ## Kalite kapısı raporu
@@ -95,7 +97,7 @@ Efor: P0 29 + P1 1 = 30 / 30.
 - Bütçe deposunun PR iş akışında e2e 2 Kasım'dan beri her seferinde iptal (muhtemelen aynı pnpm sinyal sorunu, K-24); düzeltme önerisi açık.
 - Bütçe yerel kopyasında gönderilmemiş bir docs commit'i (`778b4ac`) ve çakışan yerel docs değişiklikleri var; yerel kopyaya dokunulmadı.
 - VetFlow'da `frame-ancestors` yok: herkes çerçeveleyebiliyor (tıklama tuzağı). Kontrol listesinde sıkılaştırma önerildi.
-- Lighthouse mobil LCP 2,9 sn (hedef < 2,5). Kabukta LCP öğesi hero metni, gecikme yazı tipi yüklemesinden. D-05'te hero görseliyle yeniden ölçülecek; gerekirse yazı ağırlıkları azaltılır.
+- Lighthouse mobil (lab, yavaş 4G benzetimi, 2026-11-29): performans 0,92–0,95, erişilebilirlik 1, en iyi uygulamalar 1; **LCP 3,0–3,4 sn (hedef < 2,5 sn)**. Kırılım: TTFB ~0,46 sn, render gecikmesi 1,5–2,9 sn (metin LCP'li `/en/projects`'te bile) → yazı tipi değişimi ve hidrasyon. Plex Sans değişken dosyaya indirildi (K-30). Kalan seçenek `display: "optional"` (yavaş ağda ilk ziyarette Plex görünmeyebilir); tasarım ödünleşimi olduğu için Talha'nın kararına bırakıldı. Gerçek kullanıcı ölçümü (Speed Insights) için analitik açılmalı (K-31).
 
 ## Dersler
 

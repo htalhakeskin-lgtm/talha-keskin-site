@@ -12,6 +12,7 @@ const pages: Href[] = [
   "/",
   "/projects",
   "/about",
+  "/privacy",
   ...projects.map((p) => ({ pathname: "/projects/[slug]" as const, params: { slug: p.slug } })),
 ];
 

@@ -28,7 +28,11 @@
     "contact": "İletişim",
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "newTab": "(yeni sekmede açılır)"
+    "newTab": "(yeni sekmede açılır)",
+    "copy": "Kopyala",
+    "copied": "E-posta adresi kopyalandı",
+    "copyLabel": "E-posta adresini kopyala",
+    "privacy": "Gizlilik"
   },
   "Home": {
     "eyebrow": "Full stack · {location}",
@@ -71,7 +75,8 @@
       "notes": "Şartname notları",
       "note": "Not {n}",
       "more": "Projenin ayrıntıları"
-    }
+    },
+    "availability": "Durum"
   },
   "NotFound": {
     "metaTitle": "Sayfa bulunamadı",
@@ -168,5 +173,12 @@
     "live": "Canlı",
     "web": "Portfolyo",
     "ongoing": "bugün"
+  },
+  "Privacy": {
+    "metaTitle": "Gizlilik",
+    "metaDescription": "Bu sitede hangi verilerin işlendiği: form yok, analitik yok, yalnızca dil tercihi çerezi.",
+    "eyebrow": "Gizlilik",
+    "title": "Gizlilik ve çerez",
+    "updated": "Son güncelleme: {date}"
   }
 }

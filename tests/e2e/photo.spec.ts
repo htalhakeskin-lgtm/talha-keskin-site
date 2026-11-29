@@ -52,3 +52,20 @@ test("CLS: the hero photo reserves its box before it loads", async ({ page }) =>
   await expect(img).toHaveAttribute("width", /\d+/);
   await expect(img).toHaveAttribute("height", /\d+/);
 });
+
+test("GK-14: on a 390 × 844 phone the primary action is in the first screen", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  for (const [path, name] of [
+    ["/tr", "Projeleri gör"],
+    ["/en", "See the projects"],
+  ] as const) {
+    await page.goto(path);
+    const box = await page.getByRole("main").getByRole("link", { name }).boundingBox();
+    expect(box, name).not.toBeNull();
+    if (box) expect(box.y + box.height, `${path}: bottom of "${name}"`).toBeLessThanOrEqual(844);
+  }
+  await context.close();
+});

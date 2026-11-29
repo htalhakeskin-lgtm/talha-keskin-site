@@ -63,12 +63,16 @@ const MAX_TECH = 4;
 export function ProjectCard({
   project,
   large = false,
+  headingLevel = 3,
   moreTechLabel,
 }: {
   project: CardData;
   large?: boolean;
+  /** h2 on the project list (directly under the h1), h3 inside a home page section. */
+  headingLevel?: 2 | 3;
   moreTechLabel: (count: number) => string;
 }) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   const shown = project.techNames.slice(0, MAX_TECH);
   const hidden = project.techNames.length - shown.length;
   return (
@@ -105,14 +109,14 @@ export function ProjectCard({
           <span>{project.year ?? "—"}</span>
           <StatusBadge status={project.status} label={project.statusLabel} />
         </div>
-        <h3 className={`mt-3 font-medium ${large ? "text-2xl" : "text-xl"}`}>
+        <Heading className={`mt-3 font-medium ${large ? "text-2xl" : "text-xl"}`}>
           <Link
             href={{ pathname: "/projects/[slug]", params: { slug: project.slug } }}
             className="after:absolute after:inset-0 focus-visible:outline-none"
           >
             {project.name}
           </Link>
-        </h3>
+        </Heading>
         <p className="mt-2 text-sm text-muted-foreground">{project.tagline}</p>
         {shown.length > 0 ? (
           <ul className="mt-auto flex flex-wrap gap-1.5 pt-4">
