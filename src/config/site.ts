@@ -9,6 +9,7 @@ export const site = {
   url: publicEnv.NEXT_PUBLIC_SITE_URL,
   name: "Hasan Talha Keskin",
   shortName: "Talha Keskin",
+  /** Web manifest name only; page titles come from messages/{tr,en}.json (Meta.title). */
   title: "Full Stack Yazılım Geliştirici",
   location: "Sakarya",
   email: "h.talhakeskin@gmail.com",

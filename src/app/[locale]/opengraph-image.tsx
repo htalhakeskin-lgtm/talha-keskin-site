@@ -1,18 +1,26 @@
 import { ImageResponse } from "next/og";
+import { getTranslations } from "next-intl/server";
 
 import { site } from "@/config/site";
+import { type AppLocale, routing } from "@/i18n/routing";
 
 /**
  * Default share image (09-seo §2, SEO-06) in the concept's colours (GK-20).
- * Built-in font (Geist) covers Turkish letters; the IBM Plex TTF arrives with the SEO slice (D-11),
- * together with per-locale and per-project images.
+ * One image per locale. Built-in font (Geist) covers Turkish letters; the IBM Plex TTF and
+ * per-project images arrive with the SEO slice (D-11).
  */
 
-export const alt = `${site.name} · ${site.title}`;
+export const alt = site.name;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export default async function OpengraphImage({ params }: { params: Promise<{ locale: string }> }) {
+  const locale = (await params).locale as AppLocale;
+  const t = await getTranslations({ locale, namespace: "Meta" });
   return new ImageResponse(
     <div
       style={{
@@ -34,7 +42,7 @@ export default function OpengraphImage() {
       </div>
       <div style={{ display: "flex", flexDirection: "column" }}>
         <div style={{ fontSize: 80, fontWeight: 700, lineHeight: 1.05 }}>{site.name}</div>
-        <div style={{ marginTop: 20, fontSize: 36, color: "#5b5f68" }}>{site.title}</div>
+        <div style={{ marginTop: 20, fontSize: 36, color: "#5b5f68" }}>{t("title")}</div>
       </div>
     </div>,
     size,

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import type { AppLocale } from "@/i18n/routing";
 import { env } from "@/lib/env";
 import { pageMetadata } from "@/lib/seo";
 
@@ -8,14 +9,19 @@ import { pageMetadata } from "@/lib/seo";
  * Style tile (20-gorsel-kalite §2, Faz 3): "Şartname kâğıdı" tokens, type scale and basic
  * components on one page, reviewed from 1440 / 390 px screenshots before real pages are built.
  * Preview / local only; 404 in production. A missing token shows as a hatched swatch.
+ * Review page for the developer: its copy stays Turkish in both locales.
  */
 
-export const metadata: Metadata = pageMetadata({
-  title: "Stil karosu",
-  description: "Şartname kâğıdı: tasarım token'ları, yazı ölçeği ve temel bileşenler.",
-  path: "/stil",
-  noindex: true,
-});
+export async function generateMetadata({ params }: PageProps<"/[locale]/stil">): Promise<Metadata> {
+  const locale = (await params).locale as AppLocale;
+  return pageMetadata({
+    locale,
+    href: "/stil",
+    title: "Stil karosu",
+    description: "Şartname kâğıdı: tasarım token'ları, yazı ölçeği ve temel bileşenler.",
+    noindex: true,
+  });
+}
 
 const COLOR_TOKENS = [
   ["background", "Kâğıt zemin"],

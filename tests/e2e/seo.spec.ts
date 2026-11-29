@@ -1,13 +1,15 @@
 import { expect, test } from "@playwright/test";
 
-import { notFoundRoute, publicRoutes, reviewRoutes } from "./routes";
+import { notFoundRoutes, publicRoutes, reviewRoutes } from "./routes";
 
 /**
  * SEO basics on every public route (09-seo §2, SEO-06): title, description, absolute canonical,
  * a working og:image and a single h1. Runs once (desktop project).
  */
 
-for (const route of publicRoutes.filter((r) => r !== notFoundRoute && !reviewRoutes.includes(r))) {
+for (const route of publicRoutes.filter(
+  (r) => !notFoundRoutes.includes(r) && !reviewRoutes.includes(r),
+)) {
   test(`${route} has title, description, canonical, og:image and one h1`, async ({ page }) => {
     test.skip(test.info().project.name !== "desktop", "runs once");
     await page.goto(route);

@@ -13,6 +13,8 @@ allowBuilds:
   unrs-resolver: false # same
   esbuild: false # platform binary ships as an optional dependency
   lefthook: false # hooks are installed by the "prepare" script instead
+  "@parcel/watcher": false # next-intl message extractor (unused); prebuilt binary
+  "@swc/core": false # same
 
 # Patched transitive versions for dev-only tooling (@lhci/cli 0.15.1 → lighthouse → puppeteer).
 # 2026-11-27: @lhci/cli 0.16.1 cannot install (its devtools-protocol pin is not on the registry).

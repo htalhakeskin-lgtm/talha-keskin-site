@@ -1,0 +1,45 @@
+{
+  "Meta": {
+    "title": "Full Stack Yazılım Geliştirici",
+    "description": "İşletmeler için web siteleri, yönetim panelleri ve otomasyonlar geliştiren full stack yazılım geliştirici.",
+    "homeDescription": "Hasan Talha Keskin: işletmeler için web siteleri, yönetim panelleri, randevu ve sipariş sistemleri geliştiren full stack yazılım geliştirici."
+  },
+  "SkipLink": "İçeriğe geç",
+  "Nav": {
+    "desktopLabel": "Ana menü (masaüstü)",
+    "mobileLabel": "Ana menü",
+    "menu": "Menü",
+    "close": "Kapat",
+    "home": "Ana sayfa",
+    "projects": "Projeler",
+    "about": "Hakkımda",
+    "contact": "İletişim"
+  },
+  "LocaleSwitcher": {
+    "label": "Dil: {current}",
+    "current": "Türkçe",
+    "short": "TR",
+    "switchTo": "English",
+    "switchToShort": "EN",
+    "switchToLabel": "Switch to English"
+  },
+  "Footer": {
+    "contact": "İletişim",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "newTab": "(yeni sekmede açılır)"
+  },
+  "Home": {
+    "eyebrow": "Full stack · {location}",
+    "title": "İşletmenin nasıl çalıştığını anlayıp <accent>çalışan</accent> yazılıma çeviriyorum.",
+    "lead": "{name} · {title}. Web siteleri, yönetim panelleri, randevu ve sipariş sistemleri, test otomasyonu.",
+    "cta": "İletişime geç"
+  },
+  "NotFound": {
+    "metaTitle": "Sayfa bulunamadı",
+    "eyebrow": "Hata · 404",
+    "title": "Bu sayfa şartnamede yok.",
+    "body": "Adres değişmiş ya da yanlış yazılmış olabilir.",
+    "back": "Ana sayfaya dön"
+  }
+}

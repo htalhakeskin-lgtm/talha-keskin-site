@@ -19,7 +19,7 @@
 | No | Dilim | Kapsam (özellik / REQ) | Efor | Öncelik | Durum | 360 px | Test |
 |---|---|---|---|---|---|---|---|
 | D-01 | Tasarım sistemi + kabuk (başlık, mobil menü, alt bilgi + imza, 404, `/stil`, güvenlik başlıkları) | Z-çekirdek · REQ-001 · SCR-006, SCR-008 | M | P0 | ✅ Faz 3 ile | ✅ | responsive, seo, headers, gorsel-kalitesi, robots |
-| D-02 | **Çok dilli altyapı**: next-intl, `/tr` `/en`, yerelleştirilmiş yollar, kök yönlendirme, dil seçici, `NEXT_LOCALE` hatırlama, hreflang | X-PRT-09 · REQ-002 · BR-I18N-002…005 | M | P0 | ⏳ | — | — |
+| D-02 | **Çok dilli altyapı**: next-intl, `/tr` `/en`, yerelleştirilmiş yollar, kök yönlendirme, dil seçici, `NEXT_LOCALE` hatırlama, hreflang | X-PRT-09 · REQ-002 · BR-I18N-002…005 | M | P0 | ✅ | ✅ | messages.test (3), i18n.spec (8), responsive/seo/headers iki dilde |
 | D-03 | **İki dilli içerik verisi**: Zod şemalı `content/*.ts`, 15 proje TR + EN, telefon alanı yok | X-PRT-09b · REQ-003 · BR-I18N-001, 006 · BR-ICR-001 | M | P0 | ⏳ | — | — |
 | D-04 | **Fotoğraf**: iki yer tutucu, `next/image`, hero `priority`, hakkımda tembel, iki dilli alt metin, değiştirme kılavuzu | N-01 · REQ-004 · BR-IMG-001…004 | S | P0 | ⏳ | — | — |
 | D-05 | Ana sayfa: hero, kanıt şeridi, hikâye akışı, çalışma biçimi, iletişim | Z-07, N-02 · REQ-005 · SCR-001 | M | P0 | ⏳ | — | — |
@@ -52,7 +52,12 @@ Efor: P0 29 + P1 1 = 30 / 30.
 
 ## Etkin dilim planı
 
-— (Faz 4'te doldurulur)
+**D-02 — Çok dilli altyapı** (REQ-002 · BR-I18N-002…005)
+- Kabul kriterleri: PLAN.md §5.2 (D-02 maddeleri).
+- Dosyalar: `src/i18n/{routing,navigation,request}.ts`, `src/proxy.ts`, `messages/{tr,en}.json`, `src/global.d.ts`, `src/app/layout.tsx` (geçiş), `src/app/[locale]/{layout,page,not-found}.tsx`, `src/app/[locale]/[...rest]/page.tsx`, `src/app/[locale]/stil/`, `src/app/not-found.tsx`, `src/components/layout/locale-switcher.tsx`, başlık / alt bilgi / mobil menü, `src/lib/seo.ts` (hreflang), `sitemap.ts`, `robots.ts`, `next.config.ts` (eklenti).
+- Kurallar: BR-I18N-002 (anahtar eşitliği), 003 (aynı sayfa + sorgu), 004 (çerez → Accept-Language → tr), 005 (`NEXT_LOCALE` 1 yıl).
+- Testler: `src/i18n/messages.test.ts`, `tests/e2e/i18n.spec.ts`, `routes.ts` güncellemesi.
+- Notlar: `/stil` inceleme sayfası `/tr/stil` olur, metni yalnızca Türkçe (noindex, üretimde 404).
 
 ## Görsel inceleme
 
@@ -62,6 +67,7 @@ Efor: P0 29 + P1 1 = 30 / 30.
 | 2026-11-27 | Faz 3 / `/stil` | GK-08, GK-09 | Ölçek kontrastı belirgin (72 / 16 px), Türkçe harfler doğru, vurgu tek kelimede | ✅ |
 | 2026-11-27 | Faz 3 / `/` 390 px | GK-01 | Telefonda ilk ekranda baskın görsel yok (kabuk; fotoğraf henüz yok) | ⏳ D-04 + D-05 |
 | 2026-11-27 | Faz 3 / başlık | — | Gezinmede geçici olarak yalnızca "Ana sayfa / İletişim" var | ⏳ D-06, D-10 |
+| 2026-11-29 | D-02 / `/tr`, `/en` 390 + 1440 | GK-14, GK-15 | Dil seçici çerçeveli ikincil düğme (TR / EN, ≥ 44 px), hero'da tek birincil eylem; başlık tek satır | ✅ |
 
 ## Kalite kapısı raporu
 

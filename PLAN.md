@@ -237,7 +237,7 @@ Klasör ve adlandırma kuralı: [docs/proje-gorselleri.md](docs/proje-gorselleri
 | SCR-005 | Gizlilik | `/tr/gizlilik` · `/en/privacy` | Metin | Herkes | Evet | P0 |
 | SCR-006 | 404 | — | Hata | Herkes | Hayır | P0 |
 | SCR-007 | CV yazdırma | `/tr/cv/yazdir` · `/en/cv/print` | Yazdırma | Herkes (bağlantısız) | Hayır | P0 |
-| SCR-008 | Stil karosu | `/stil` | Stil | Yalnızca önizleme ortamı | Hayır | P0 |
+| SCR-008 | Stil karosu | `/tr/stil` (K-25) | Stil | Yalnızca önizleme ortamı | Hayır | P0 |
 
 **Sabit öğeler:** Yapışkan başlık (ad, Projeler, Hakkımda, İletişim, dil seçici, masaüstünde "CV indir"); alt bilgi (e-posta, GitHub, LinkedIn, gizlilik, imza satırı). Mobil eylem çubuğu yok (Z-14 uyarlaması).
 
@@ -585,6 +585,7 @@ Kapsam dışı maddeler [belgenin sonunda](#kapsam-dışı).
 | K-22 | 2026-11-28 | Levha'nın canlı adresi var: `levha-dovme-piercing.vercel.app` → canlı proje 8, canlı adresi olmayan 7 (V-07 güncellendi) | Vercel proje listesi |
 | K-23 | 2026-11-28 | Önizleme izinleri 7 projede birleştirildi ve 6'sı canlıda doğrulandı (Golden Börek sunucu yayını bekliyor); VetFlow'a dokunulmadı | docs/onizleme-izinleri.md |
 | K-24 | 2026-11-28 | Playwright ve Lighthouse CI sunucuyu `node node_modules/next/dist/bin/next` ile başlatır | pnpm 12 SIGTERM'i iletmiyor; CI testler bitince 20 dk asılı kaldı |
+| K-25 | 2026-11-29 | next-intl 4.16.2; kök yerleşim `src/app/[locale]/layout.tsx` (app/layout yok), dil `next/root-params` ile (setRequestLocale / requestLocale kullanımdan kalktı); geçersiz dil için `dynamicParams = false` (deneysel global-not-found yerine); stil karosu `/tr/stil` | next-intl 4.16 kullanımdan kaldırma uyarıları; Next 16 kök parametreleri |
 
 **Değişiklik kaydı:**
 
