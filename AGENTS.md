@@ -62,7 +62,7 @@ portfolyo/           screenshot/ · mockup/ · araclar/ · ekranlar.json
 - **Next.js:** bu sürümün belgeleri `node_modules/next/dist/docs/` altında; API'den emin değilsen önce orayı oku.
 - **Tasarım:** konsept "Şartname kâğıdı" (PLAN.md §11). Arayüz işi 1440 ve 390 px ekran görüntüsüne bakılarak kapanır.
 - **`.claude/rules/`:** yalnızca `mobil-arayuz`, `sayfa-ve-seo`, `test`. `sunucu` ve `veri` kuralları kopyalanmadı: sunucu eylemi ve veritabanı yok (ADR-0001).
-- **pnpm 12:** derleme betiği izinleri `pnpm-workspace.yaml` → `allowBuilds`; Lighthouse CI alt bağımlılıkları için `overrides` ve gerekçeli `auditConfig`.
+- **pnpm 12:** derleme betiği izinleri `pnpm-workspace.yaml` → `allowBuilds`.
 
 ## Kurallar
 
