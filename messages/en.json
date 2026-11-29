@@ -1,0 +1,45 @@
+{
+  "Meta": {
+    "title": "Full Stack Software Developer",
+    "description": "Full stack software developer building websites, admin panels and automation for businesses.",
+    "homeDescription": "Hasan Talha Keskin: full stack software developer building websites, admin panels, booking and ordering systems for businesses."
+  },
+  "SkipLink": "Skip to content",
+  "Nav": {
+    "desktopLabel": "Main menu (desktop)",
+    "mobileLabel": "Main menu",
+    "menu": "Menu",
+    "close": "Close",
+    "home": "Home",
+    "projects": "Projects",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "LocaleSwitcher": {
+    "label": "Language: {current}",
+    "current": "English",
+    "short": "EN",
+    "switchTo": "Türkçe",
+    "switchToShort": "TR",
+    "switchToLabel": "Türkçeye geç"
+  },
+  "Footer": {
+    "contact": "Contact",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "newTab": "(opens in a new tab)"
+  },
+  "Home": {
+    "eyebrow": "Full stack · {location}",
+    "title": "I learn how a business really works and turn it into <accent>working</accent> software.",
+    "lead": "{name} · {title}. Websites, admin panels, booking and ordering systems, test automation.",
+    "cta": "Get in touch"
+  },
+  "NotFound": {
+    "metaTitle": "Page not found",
+    "eyebrow": "Error · 404",
+    "title": "This page is not in the spec.",
+    "body": "The address may have changed or been mistyped.",
+    "back": "Back to the home page"
+  }
+}

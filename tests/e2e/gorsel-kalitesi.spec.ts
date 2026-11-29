@@ -1,6 +1,6 @@
 import { type Browser, expect, type Page, test } from "@playwright/test";
 
-import { galleryRoutes, notFoundRoute, publicRoutes } from "./routes";
+import { galleryRoutes, notFoundRoutes, publicRoutes } from "./routes";
 
 /**
  * Image quality is measured, not judged (20-gorsel-kalite §8). On every public route, at a
@@ -112,7 +112,7 @@ function audit(page: Page, allowRepeat: boolean): Promise<Audit> {
   );
 }
 
-for (const route of publicRoutes.filter((r) => r !== notFoundRoute)) {
+for (const route of publicRoutes.filter((r) => !notFoundRoutes.includes(r))) {
   for (const setup of SETUPS) {
     test(`${route} images are sharp, intact and not repeated at ${setup.name}`, async ({
       browser,

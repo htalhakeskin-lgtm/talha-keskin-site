@@ -5,10 +5,11 @@
  * the active locale.
  */
 
-export type AppLocale = "tr" | "en";
+import { type AppLocale, INTL_LOCALE } from "@/i18n/routing";
+
+export type { AppLocale };
 
 export const DISPLAY_TIME_ZONE = "Europe/Istanbul";
-const INTL_LOCALE: Record<AppLocale, string> = { tr: "tr-TR", en: "en-US" };
 /** En dash with thin spaces is overkill on small screens; "2024–2026" stays on one line. */
 const EN_DASH = "–";
 

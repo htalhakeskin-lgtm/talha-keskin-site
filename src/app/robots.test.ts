@@ -17,7 +17,8 @@ describe("robots.txt (09-seo §3)", () => {
     env.INDEXABLE = true;
     expect(allowed("/")).toBe(true);
     expect(allowed("/tr/projeler")).toBe(true);
-    for (const path of ["/stil", "/tr/cv/yazdir", "/en/cv/print"]) {
+    expect(allowed("/en/projects")).toBe(true);
+    for (const path of ["/tr/stil", "/en/stil", "/tr/cv/yazdir", "/en/cv/print"]) {
       expect(allowed(path), path).toBe(false);
     }
     expect(robots().sitemap).toMatch(/\/sitemap\.xml$/);

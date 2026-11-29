@@ -1,3 +1,5 @@
+import { getTranslations } from "next-intl/server";
+
 import { site } from "@/config/site";
 
 import { SiteCredit } from "./site-credit";
@@ -9,12 +11,13 @@ import { SiteCredit } from "./site-credit";
 const linkClass =
   "inline-flex min-h-11 items-center underline decoration-border-strong underline-offset-4 hover:decoration-accent";
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const t = await getTranslations("Footer");
   const year = new Date().getFullYear();
   return (
     <footer id="iletisim" className="border-t bg-surface-muted">
       <div className="mx-auto max-w-content px-4 py-12 md:px-8 md:py-16">
-        <p className="eyebrow">İletişim</p>
+        <p className="eyebrow">{t("contact")}</p>
         <a
           href={`mailto:${site.email}`}
           className="mt-3 inline-flex min-h-11 items-center text-2xl font-medium break-all underline decoration-border-strong underline-offset-8 hover:decoration-accent md:text-3xl"
@@ -24,12 +27,14 @@ export function SiteFooter() {
         <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-1">
           <li>
             <a href={site.github} className={linkClass} target="_blank" rel="noopener noreferrer">
-              GitHub
+              {t("github")}
+              <span className="sr-only"> {t("newTab")}</span>
             </a>
           </li>
           <li>
             <a href={site.linkedin} className={linkClass} target="_blank" rel="noopener noreferrer">
-              LinkedIn
+              {t("linkedin")}
+              <span className="sr-only"> {t("newTab")}</span>
             </a>
           </li>
         </ul>

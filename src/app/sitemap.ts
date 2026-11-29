@@ -1,13 +1,19 @@
 import type { MetadataRoute } from "next";
 
-import { absoluteUrl } from "@/lib/seo";
+import { routing } from "@/i18n/routing";
+import { type Href, languageAlternates, localizedUrl } from "@/lib/seo";
 
 /**
- * Only published, indexable pages (09-seo §3). The i18n slice (D-02) turns every entry into a
- * tr / en pair with `alternates.languages`; project detail pages come from content/projects.ts.
+ * Only published, indexable pages (09-seo §3). Each entry is listed per locale and carries the
+ * tr / en / x-default alternates (xhtml:link). Project detail pages join from content (D-07).
  */
-const staticPaths = ["/"];
+const pages: Href[] = ["/"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return staticPaths.map((path) => ({ url: absoluteUrl(path) }));
+  return pages.flatMap((href) =>
+    routing.locales.map((locale) => ({
+      url: localizedUrl(locale, href),
+      alternates: { languages: languageAlternates(href) },
+    })),
+  );
 }

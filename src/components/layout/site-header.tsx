@@ -1,49 +1,65 @@
-import Link from "next/link";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import { site } from "@/config/site";
+import { Link } from "@/i18n/navigation";
+import type { AppLocale } from "@/i18n/routing";
 
+import { LocaleSwitcher } from "./locale-switcher";
 import { MobileNav, type NavItem } from "./mobile-nav";
 
 /**
  * Sticky header (PLAN.md §6 "Sabit öğeler"). Solid paper background, 1px rule, no blur (GK-06).
- * Items grow with the slices: Projeler (D-06), Hakkımda (D-10), language switcher (D-02),
- * "CV indir" (D-10).
+ * Items grow with the slices: Projeler (D-06), Hakkımda + "CV indir" (D-10).
  */
-const navItems: readonly NavItem[] = [
-  { href: "/", label: "Ana sayfa" },
-  { href: "/#iletisim", label: "İletişim" },
-];
+export async function SiteHeader() {
+  const locale = await getLocale();
+  const t = await getTranslations("Nav");
+  const ls = await getTranslations("LocaleSwitcher");
+  const other: AppLocale = locale === "tr" ? "en" : "tr";
 
-export function SiteHeader() {
+  const navItems: NavItem[] = [
+    { key: "home", href: "/", label: t("home") },
+    { key: "contact", href: { pathname: "/", hash: "iletisim" }, label: t("contact") },
+  ];
+
   return (
     <header className="sticky top-0 z-40 border-b bg-background">
-      <div className="mx-auto flex h-(--header-height) max-w-content items-center justify-between gap-6 px-4 md:px-8">
-        <Link href="/" className="inline-flex min-h-11 items-center gap-3 font-medium">
+      <div className="mx-auto flex h-(--header-height) max-w-content items-center justify-between gap-4 px-4 md:px-8">
+        <Link href="/" className="inline-flex min-h-11 min-w-0 items-center gap-3 font-medium">
           <span
             aria-hidden="true"
-            className="grid size-8 place-items-center rounded-sm bg-primary font-mono text-xs text-primary-foreground"
+            className="grid size-8 shrink-0 place-items-center rounded-sm bg-primary font-mono text-xs text-primary-foreground"
           >
             TK
           </span>
-          <span>{site.name}</span>
+          <span className="truncate">{site.name}</span>
         </Link>
 
-        <nav aria-label="Ana menü (masaüstü)" className="hidden lg:block">
-          <ul className="flex items-center gap-8 text-sm">
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="hidden items-center gap-8 lg:flex">
+          <nav aria-label={t("desktopLabel")}>
+            <ul className="flex items-center gap-8 text-sm">
+              {navItems.map((item) => (
+                <li key={item.key}>
+                  <Link
+                    href={item.href}
+                    className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <LocaleSwitcher target={other} text={ls("switchToShort")} label={ls("switchToLabel")} />
+        </div>
 
-        <MobileNav items={navItems} />
+        <div className="flex items-center gap-2 lg:hidden">
+          <LocaleSwitcher target={other} text={ls("switchToShort")} label={ls("switchToLabel")} />
+          <MobileNav
+            items={navItems}
+            labels={{ menu: t("menu"), close: t("close"), nav: t("mobileLabel") }}
+          />
+        </div>
       </div>
     </header>
   );
