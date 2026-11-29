@@ -593,6 +593,7 @@ Kapsam dışı maddeler [belgenin sonunda](#kapsam-dışı).
 | K-30 | 2026-11-29 | IBM Plex Sans değişken tek dosya, Mono yalnızca 400 | LCP: daha az yazı tipi dosyası |
 | K-31 | 2026-11-29 | Analitik (Vercel Web Analytics) bu sürümde **açılmadı**: panelde etkinleştirme ve `@vercel/analytics` gerektiriyor; gizlilik metni "analitik yok" diyor. Paylaşım görseli yerleşik yazı tipiyle (Plex TTF eklenmedi). İkisi P2 | Gizlilik metninin gerçeği söylemesi; kapsam |
 | K-32 | 2026-11-29 | Yasal şablon (`content/yasal/`) kaldırıldı; gizlilik metni `content/legal/privacy.ts`'te sitenin gerçekte yaptıklarıyla yazıldı (hukuki inceleme yapılmadı) | Şablonun anlatmadığı / sitede olmayan işlemleri anlatmamak |
+| K-33 | 2026-11-29 | K-18 geri alındı: `@lhci/cli` 0.16.1 kurulabiliyor; `overrides` ve `extract-zip` audit istisnaları kaldırıldı, `pnpm audit` temiz | Geçici çözüm artık gereksiz |
 
 **Değişiklik kaydı:**
 

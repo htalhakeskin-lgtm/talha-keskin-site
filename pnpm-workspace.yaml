@@ -16,20 +16,3 @@ allowBuilds:
   "@parcel/watcher": false # next-intl message extractor (unused); prebuilt binary
   "@swc/core": false # same
 
-# Patched transitive versions for dev-only tooling (@lhci/cli 0.15.1 → lighthouse → puppeteer).
-# 2026-11-27: @lhci/cli 0.16.1 cannot install (its devtools-protocol pin is not on the registry).
-# Remove when @lhci/cli ships these versions itself.
-overrides:
-  tmp: ">=0.2.6"
-  uuid: ">=11.1.1"
-  basic-ftp: ">=6.2.4"
-  zod: ">=4.6.6"
-
-# No patched extract-zip exists (2026-11-27). It is reached only through dev-only
-# @lhci/cli → lighthouse → puppeteer-core → @puppeteer/browsers, which unzips downloaded browser
-# builds; Lighthouse CI here uses the installed Chrome and never downloads one. Not shipped to
-# the site. Review again 2027-01-31 or when @lhci/cli installs cleanly at a newer version.
-auditConfig:
-  ignoreGhsas:
-    - GHSA-jmr9-qjv8-65gv
-    - GHSA-7pqw-9j4j-h8q3
