@@ -54,7 +54,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <ProfilePhoto
               variant="hero"
               alt={l(me.photo.heroAlt, locale)}
-              className="aspect-[4/5] max-h-[38dvh] w-full rounded-md border object-cover object-top lg:max-h-none"
+              className="aspect-[4/5] max-h-[32dvh] w-full rounded-md border object-cover object-top lg:max-h-none"
             />
           </div>
           <div className="lg:order-1 lg:col-span-7">
