@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/gorsel/manifest.mjs && next build",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "next typegen && tsc --noEmit",
@@ -20,7 +20,10 @@
     "lighthouse": "lhci autorun",
     "analyze": "next analyze",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
-    "prepare": "lefthook install"
+    "prepare": "lefthook install",
+    "embed:check": "tsx scripts/onizleme/embed-check.ts",
+    "screenshots:projects": "tsx scripts/gorsel/proje-ekranlari.ts",
+    "gorsel:manifest": "node scripts/gorsel/manifest.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

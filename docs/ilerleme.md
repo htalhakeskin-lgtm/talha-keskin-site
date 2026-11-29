@@ -25,8 +25,8 @@
 | D-05 | Ana sayfa: hero, kanıt şeridi, hikâye akışı, çalışma biçimi, iletişim | Z-07, N-02 · REQ-005 · SCR-001 | M | P0 | ✅ (öne çıkanlar + yetkinlik D-06, masa D-08) | ✅ | home.spec (3), format.test (formatPeriod) |
 | D-06 | Proje listesi + filtre (URL'de) + yetkinlik haritası + öne çıkanlar | X-PRT-02, N-03 · REQ-006 · SCR-002 · BR-PRJ-002, 003 | M | P0 | ✅ | ✅ | project-filter.test (4), projects.spec (filtre, geri tuşu, boş durum, JS'siz, dil + sorgu) |
 | D-07 | Proje detayı (vaka şablonu, önceki / sonraki) | X-PRT-01 · REQ-007 · SCR-003 · BR-PRJ-001, 004 | M | P0 | ✅ (önizleme alanı D-08) | ✅ | projects.spec (canlı bağlantı, BR-PRJ-001, breadcrumb + JSON-LD, sonraki) |
-| D-08 | Canlı önizleme: başlat düğmesi, masaüstü / telefon, pencere, zaman aşımı, yedek galeri, açıklamalı masa | N-04 · REQ-008 · BR-PRV-002…004 | M | P0 | ⏳ | — | — |
-| D-09 | Önizleme izinleri + görseller: `embed:check` (her köken), `gorsel:manifest` (adlandırma denetimi, EXIF temizliği, yer tutucu), `screenshots:projects` (yalnızca canlı, üstüne yazmaz). Kontrol listesi ve klasör kuralı belgeleri ✅ hazır | N-05 · REQ-009 · BR-PRV-001 · BR-IMG-005…007 | S | P0 | ⏳ | — | — |
+| D-08 | Canlı önizleme: başlat düğmesi, masaüstü / telefon, pencere, zaman aşımı, yedek galeri, açıklamalı masa | N-04 · REQ-008 · BR-PRV-002…004 | M | P0 | ✅ | ✅ | preview.spec (5, sahte canlı site), headers.spec (frame-src) |
+| D-09 | Önizleme izinleri + görseller: `embed:check` (her köken), `gorsel:manifest` (adlandırma denetimi, EXIF temizliği, yer tutucu), `screenshots:projects` (yalnızca canlı, üstüne yazmaz). Kontrol listesi ve klasör kuralı belgeleri ✅ hazır | N-05 · REQ-009 · BR-PRV-001 · BR-IMG-005…007 | S | P0 | ✅ (8 canlı projenin 16 ekranı alındı) | n/a | embed-check.test (3); `embed:check` canlıda 7/7 ✅ |
 | D-10 | **CV**: hakkımda sayfası, yazdırma sayfası, `cv:pdf` betiği, dile göre indirme | X-PRT-07 · REQ-010 · SCR-004, SCR-007 · BR-CV-001…005 | M | P0 | ⏳ | — | — |
 | D-11 | İletişim (kopyala + mailto) + gizlilik sayfası + SEO katmanı (JSON-LD, OG, sitemap denetimi) | Z-12, N-06 · REQ-011 · SCR-005 | M | P0 | ⏳ | — | — |
 | D-12 | Müsaitlik satırı + cila (hareket, boş durumlar, mikro metin) | X-PRT-05 · REQ-012 | S | P1 | ⏳ | — | — |
@@ -72,7 +72,10 @@ Efor: P0 29 + P1 1 = 30 / 30.
 | 2026-11-29 | D-05 / `/tr` 390 + 1440 | GK-11, GK-18 | Sahne düzenleri farklı (iki sütun · bant · zaman çizgisi · koyu ızgara); tek büyük efekt hikâye çizgisi, azaltılmış harekette statik | ✅ |
 | 2026-11-29 | D-05 / çalışma biçimi | GK-16 | İki "kanıt" cümlesi kaynakta olmayan ayrıntı içeriyordu (masa gözlemi; "her proje denenebilir") | ✅ kaynağa göre düzeltildi |
 | 2026-11-29 | D-06 / öne çıkanlar 1440 | GK-12 | Büyük kart sağdaki üç kartın yüksekliğine uzayıp altında büyük boşluk bırakıyordu | ✅ kapak kalan yüksekliği dolduruyor |
-| 2026-11-29 | D-06 / `/tr/projeler` | GK-17 | 15 kartın kapağı aynı yer tutucu plaka | ⏳ D-09 (gerçek ekran görüntüleri) |
+| 2026-11-29 | D-06 / `/tr/projeler` | GK-17 | 15 kartın kapağı aynı yer tutucu plaka | ✅ D-09: 8 kartta gerçek ekran; canlı adresi olmayan 7 proje Talha'nın görsellerini bekliyor |
+| 2026-11-29 | D-08 / öne çıkanlar | GK-04 | Büyük kart kapağı uzun kutuda kırpılıp büyütülüyordu (1920 px dosya, 3289 px gerekiyordu) | ✅ büyük kart yatay: görsel 16:10 solda |
+| 2026-11-29 | D-08 / ana sayfa | GK-03 | REVNAK ekranı hem kart kapağı hem masa posteri | ✅ masa, öne çıkanlarda olmayan VetFlow'u gösteriyor |
+| 2026-11-29 | D-09 / Bütçe | — | Bütçe'nin canlı kökü giriş sayfası; kapak zayıf | ⏳ Talha `public/projects/butce-takip/cover.webp` verebilir |
 | 2026-11-29 | D-07 / detay 390 + 1440 | GK-08, GK-10 | Satır uzunluğu metin genişliğinde, numaralı kararlar mono vurguyla; dokunma hedefleri (breadcrumb, teknoloji çipi) ≥ 44 px | ✅ |
 | 2026-11-29 | D-02 / `/tr`, `/en` 390 + 1440 | GK-14, GK-15 | Dil seçici çerçeveli ikincil düğme (TR / EN, ≥ 44 px), hero'da tek birincil eylem; başlık tek satır | ✅ |
 

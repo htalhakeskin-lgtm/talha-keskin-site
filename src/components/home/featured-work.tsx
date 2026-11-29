@@ -6,7 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { toCardData } from "@/lib/project-view";
 
 /**
- * Scene 4 (PLAN.md §11.5): one large + three small cards in an asymmetric grid. The featured
+ * Scene 4 (PLAN.md §11.5): a wide lead card (image left, text right) over three small cards. The featured
  * set comes from content (BR-PRJ-002: at most four, none in development).
  */
 export async function FeaturedWork() {
@@ -38,12 +38,12 @@ export async function FeaturedWork() {
             {t("all", { count: projects.length })}
           </Link>
         </div>
-        <ul className="mt-10 grid gap-6 lg:grid-cols-12">
-          <li className="lg:col-span-7 lg:row-span-3">
+        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <li className="sm:col-span-2 lg:col-span-3">
             <ProjectCard project={lead} large moreTechLabel={more} />
           </li>
           {rest.map((item) => (
-            <li key={item.slug} className="lg:col-span-5">
+            <li key={item.slug}>
               <ProjectCard project={item} moreTechLabel={more} />
             </li>
           ))}

@@ -43,6 +43,9 @@ Stil karosu: `http://localhost:3000/stil` (üretimde kapalı).
 | `pnpm test:e2e` | Uçtan uca testler (3000 doluysa `E2E_BASE_URL=http://localhost:3100`) |
 | `pnpm lighthouse` | Lighthouse CI (3000 doluysa `LHCI_PORT=3100`) |
 | `pnpm screenshots` | Portfolyo ekran görüntüleri |
+| `pnpm embed:check` | Canlı projelerin önizlemeye izin verip vermediğini denetler |
+| `pnpm screenshots:projects` | Canlı projelerin ekranlarını `public/projects/` altına çeker (var olanın üstüne yazmaz) |
+| `pnpm gorsel:manifest` | Proje görsellerinin adını denetler, üst veriyi temizler, boyut manifestini yazar |
 
 ## Ortam değişkenleri
 
@@ -61,7 +64,7 @@ Stil karosu: `http://localhost:3000/stil` (üretimde kapalı).
 1. `content/projects.ts` dizisine bir kayıt ekle. Çevrilecek her alan `{ tr: "…", en: "…" }`; ikisi de dolu olmalı.
 2. Teknolojiler `content/skills.ts`'teki anahtarlarla yazılır (`"nextjs"`, `"postgresql"` …). Yeni bir teknoloji önce oraya eklenir.
 3. Canlı adresi varsa `liveUrl` ekle. `preview.mode: "iframe"` ancak o sitenin başlıkları portfolyoya izin veriyorsa ([docs/onizleme-izinleri.md](docs/onizleme-izinleri.md)); yoksa `"screenshots"`.
-4. Görselleri `public/projects/<slug>/` klasörüne koy ([docs/proje-gorselleri.md](docs/proje-gorselleri.md)).
+4. Görselleri `public/projects/<slug>/` klasörüne koy ([docs/proje-gorselleri.md](docs/proje-gorselleri.md)) ve `pnpm gorsel:manifest` çalıştır (derleme de çalıştırır). Canlı projeler için `pnpm screenshots:projects` eksik ekranları otomatik çeker.
 5. `pnpm test`: eksik çeviri, bilinmeyen teknoloji, yanlış önizleme kipi ya da 4'ten fazla öne çıkan proje testte yakalanır.
 
 ### Deneyim ve çalışma biçimi

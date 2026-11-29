@@ -4,15 +4,15 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
 import { JsonLd } from "@/components/common/safe-html";
-import { ProjectCoverPlate, StatusBadge } from "@/components/projects/project-card";
+import { PreviewDesk } from "@/components/preview/preview-desk";
+import { StatusBadge } from "@/components/projects/project-card";
 import { Link } from "@/i18n/navigation";
 import { type AppLocale, routing } from "@/i18n/routing";
 import { jsonLd, localizedUrl, pageMetadata } from "@/lib/seo";
 
 /**
  * SCR-003: project detail as a case study (X-PRT-01, REQ-007): context → what I built → key
- * decisions → measured facts; role, year, stack and the live link. The live preview desk
- * replaces the cover plate in D-08.
+ * decisions → measured facts; role, year, stack, the live link and the preview desk (D-08).
  */
 export const dynamicParams = false;
 
@@ -149,12 +149,9 @@ export default async function ProjectPage({ params }: Props) {
         ) : null}
       </header>
 
-      <section aria-label={t("preview")} className="mt-10 overflow-hidden rounded-md border">
-        <ProjectCoverPlate name={name} large />
-        <p className="bg-surface px-4 py-3 text-sm text-muted-foreground md:px-6">
-          {project.liveUrl ? t("imagesSoon") : t("noLiveUrl")}
-        </p>
-      </section>
+      <div className="mt-10">
+        <PreviewDesk project={project} />
+      </div>
 
       <div className="mt-12 grid gap-12 lg:grid-cols-12">
         <aside className="lg:order-2 lg:col-span-4">

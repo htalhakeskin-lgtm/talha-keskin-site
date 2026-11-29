@@ -158,7 +158,9 @@ PowerShell:
 
 **Beklenen:** `X-Frame-Options` satırı **yok**, CSP içinde `frame-ancestors 'self' https://talha-keskin.vercel.app` var.
 
-Portfolyo kurulduktan sonra tek komut hepsini denetler: `pnpm embed:check`. Bu komut her proje × her portfolyo adresi için ✅ / ❌ tablosu verir.
+Tek komut hepsini denetler: `pnpm embed:check` (`.env.local`'deki `PORTFOLIO_ORIGINS`). Her proje × her portfolyo adresi için ✅ / ✖ tablosu verir; `preview.mode: "iframe"` olup izin vermeyen proje varsa hata koduyla biter. CI'da haftalık da koşar (`embed` işi).
+
+Bir projenin izni canlıya çıkınca (ör. Golden Börek sunucu yayınından sonra) `content/projects.ts`'te o projenin `preview.mode` değerini `"iframe"` yap; `embed:check` ve CSP `frame-src` buna göre güncellenir.
 
 ## Alan adına taşınırken
 

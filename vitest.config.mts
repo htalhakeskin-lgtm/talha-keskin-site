@@ -22,7 +22,12 @@ export default defineConfig({
   test: {
     // next-intl ships ESM that imports "next/navigation" without an extension; let Vite resolve it.
     server: { deps: { inline: ["next-intl"] } },
-    include: ["src/**/*.test.{ts,tsx}", "content/**/*.test.ts", "tests/integration/**/*.test.ts"],
+    include: [
+      "src/**/*.test.{ts,tsx}",
+      "content/**/*.test.ts",
+      "scripts/**/*.test.ts",
+      "tests/integration/**/*.test.ts",
+    ],
     environment: "node",
     env: {
       TZ: "Europe/Istanbul",

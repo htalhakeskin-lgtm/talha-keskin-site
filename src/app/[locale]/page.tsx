@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import { FeaturedWork } from "@/components/home/featured-work";
+import { PreviewDeskScene } from "@/components/home/preview-desk-scene";
 import { ProofStrip } from "@/components/home/proof-strip";
 import { SkillsMap } from "@/components/home/skills-map";
 import { Story } from "@/components/home/story";
@@ -15,7 +16,7 @@ import { pageMetadata } from "@/lib/seo";
 
 /**
  * Home page (PLAN.md §11.5): 1 hero · 2 proof strip · 3 story · 4 featured work · 6 skills map ·
- * 7 working process · 8 contact (footer). The preview desk (scene 5) comes with D-08.
+ * 5 preview desk · 7 working process · 8 contact (footer).
  */
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const locale = (await params).locale as AppLocale;
@@ -76,6 +77,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <ProofStrip />
       <Story />
       <FeaturedWork />
+      <PreviewDeskScene />
       <SkillsMap />
       <WorkProcess />
     </>
