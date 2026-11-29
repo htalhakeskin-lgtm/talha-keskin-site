@@ -169,6 +169,17 @@ body:has(#ana-menu:popover-open) {
   overflow: hidden;
 }
 
+/* CV print page (SCR-007): A4, white paper, no screen chrome. */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  body {
+    background: #ffffff;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

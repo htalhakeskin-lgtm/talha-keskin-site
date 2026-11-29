@@ -11,6 +11,8 @@ export const publicRoutes = [
   "/tr/projeler/golden-borekcilik",
   "/en/projects/edunex",
   "/tr/projeler/butik-otel", // edge case: no year, no tech, no live address
+  "/tr/hakkimda",
+  "/en/about",
   "/tr/stil", // review page (preview / local only)
   "/tr/bu-sayfa-yok", // 404 page
   "/en/no-such-page", // 404 page
@@ -30,6 +32,7 @@ export const localePairs: readonly (readonly [string, string])[] = [
   ["/tr", "/en"],
   ["/tr/projeler", "/en/projects"],
   ["/tr/projeler/golden-borekcilik", "/en/projects/golden-borekcilik"],
+  ["/tr/hakkimda", "/en/about"],
 ];
 
 /** Widths from 07-mobil §3. */

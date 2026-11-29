@@ -13,7 +13,8 @@
     "home": "Home",
     "projects": "Projects",
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "cv": "Download CV"
   },
   "LocaleSwitcher": {
     "label": "Language: {current}",
@@ -138,5 +139,34 @@
     "noImages": "Screenshots will be added soon.",
     "noLiveUrl": "This project has no public address; screenshots are shown instead.",
     "poster": "Screenshot of the {name} home page"
+  },
+  "About": {
+    "metaTitle": "About and CV",
+    "metaDescription": "Hasan Talha Keskin: education, internship, freelance work and skills. Download the CV as a PDF.",
+    "eyebrow": "About",
+    "title": "About me",
+    "education": "Education",
+    "graduated": "Graduated",
+    "experience": "Experience",
+    "skills": "Skills",
+    "contact": "Contact",
+    "cvTitle": "CV",
+    "cvBody": "A two-page PDF of the information on this page. It has no phone number; contact is by e-mail.",
+    "cvDownload": "Download CV",
+    "cvMeta": "PDF, {size} KB"
+  },
+  "Cv": {
+    "metaTitle": "CV (print)",
+    "profile": "Profile",
+    "contact": "Contact",
+    "education": "Education",
+    "experience": "Experience",
+    "projects": "Selected projects",
+    "skills": "Skills",
+    "updated": "Updated: {date}",
+    "role": "Role",
+    "live": "Live",
+    "web": "Portfolio",
+    "ongoing": "today"
   }
 }

@@ -23,7 +23,9 @@
     "prepare": "lefthook install",
     "embed:check": "tsx scripts/onizleme/embed-check.ts",
     "screenshots:projects": "tsx scripts/gorsel/proje-ekranlari.ts",
-    "gorsel:manifest": "node scripts/gorsel/manifest.mjs"
+    "gorsel:manifest": "node scripts/gorsel/manifest.mjs",
+    "cv:pdf": "tsx scripts/cv-pdf.ts",
+    "cv:check": "tsx scripts/cv-check.ts"
   },
   "dependencies": {
     "next": "16.4.6",

@@ -58,7 +58,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         {/* Full 44px box parked above the viewport (not sr-only: a 1px box fails the target check). */}
         <a
           href="#icerik"
-          className="fixed top-2 left-2 z-50 inline-flex min-h-11 -translate-y-[200%] items-center rounded-md bg-primary px-4 text-primary-foreground focus:translate-y-0"
+          className="fixed top-2 left-2 z-50 inline-flex min-h-11 -translate-y-[200%] items-center rounded-md bg-primary px-4 text-primary-foreground focus:translate-y-0 print:hidden"
         >
           {t("SkipLink")}
         </a>

@@ -11,6 +11,7 @@ import { type Href, languageAlternates, localizedUrl } from "@/lib/seo";
 const pages: Href[] = [
   "/",
   "/projects",
+  "/about",
   ...projects.map((p) => ({ pathname: "/projects/[slug]" as const, params: { slug: p.slug } })),
 ];
 
