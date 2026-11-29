@@ -56,7 +56,23 @@ Stil karosu: `http://localhost:3000/stil` (üretimde kapalı).
 
 - **Proje görselleri:** [docs/proje-gorselleri.md](docs/proje-gorselleri.md)
 - **Önizleme izinleri (diğer projelerin başlıkları):** [docs/onizleme-izinleri.md](docs/onizleme-izinleri.md)
-- Proje / deneyim ekleme, fotoğrafı değiştirme ve CV'yi yenileme adımları ilgili dilimlerle (D-03, D-04, D-10) buraya eklenecek.
+### Proje ekleme
+
+1. `content/projects.ts` dizisine bir kayıt ekle. Çevrilecek her alan `{ tr: "…", en: "…" }`; ikisi de dolu olmalı.
+2. Teknolojiler `content/skills.ts`'teki anahtarlarla yazılır (`"nextjs"`, `"postgresql"` …). Yeni bir teknoloji önce oraya eklenir.
+3. Canlı adresi varsa `liveUrl` ekle. `preview.mode: "iframe"` ancak o sitenin başlıkları portfolyoya izin veriyorsa ([docs/onizleme-izinleri.md](docs/onizleme-izinleri.md)); yoksa `"screenshots"`.
+4. Görselleri `public/projects/<slug>/` klasörüne koy ([docs/proje-gorselleri.md](docs/proje-gorselleri.md)).
+5. `pnpm test`: eksik çeviri, bilinmeyen teknoloji, yanlış önizleme kipi ya da 4'ten fazla öne çıkan proje testte yakalanır.
+
+### Deneyim ve çalışma biçimi
+
+`content/experience.ts` (hikâye durakları, eskiden yeniye) ve `content/process.ts`. Tarih yalnızca bilinen kesinlikte yazılır: `"2026"` ya da `"2026-07"`.
+
+### Kimlik
+
+`content/profile.ts`: ad, unvan, tanıtım, e-posta, GitHub, LinkedIn, müsaitlik, eğitim. **Telefon alanı yoktur ve eklenmez** (BR-ICR-001; test eder).
+
+Fotoğrafı değiştirme (D-04) ve CV'yi yenileme (D-10) adımları ilgili dilimlerle eklenecek.
 
 ## Yayın
 
