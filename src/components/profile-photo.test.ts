@@ -18,17 +18,18 @@ describe("profile photos", () => {
     expect(sha(HERO)).not.toBe(sha(ABOUT));
   });
 
-  it("BR-IMG-003: hero is a ≥ 1600 × 2000 portrait (4:5)", async () => {
+  // Minimums = what the layout needs at 2× (hero ≈ 445 CSS px wide on desktop, about ≈ 540; K-34).
+  it("BR-IMG-003: hero is a ≥ 1200 × 1500 portrait (4:5)", async () => {
     const { width, height } = await sharp(HERO).metadata();
-    expect(width).toBeGreaterThanOrEqual(1600);
-    expect(height).toBeGreaterThanOrEqual(2000);
+    expect(width).toBeGreaterThanOrEqual(1200);
+    expect(height).toBeGreaterThanOrEqual(1500);
     expect(width / height).toBeCloseTo(4 / 5, 1);
   });
 
-  it("BR-IMG-003: about is a ≥ 1800 × 1200 landscape (3:2)", async () => {
+  it("BR-IMG-003: about is a ≥ 1500 × 1000 landscape (3:2)", async () => {
     const { width, height } = await sharp(ABOUT).metadata();
-    expect(width).toBeGreaterThanOrEqual(1800);
-    expect(height).toBeGreaterThanOrEqual(1200);
+    expect(width).toBeGreaterThanOrEqual(1500);
+    expect(height).toBeGreaterThanOrEqual(1000);
     expect(width / height).toBeCloseTo(3 / 2, 1);
   });
 

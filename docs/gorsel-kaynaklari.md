@@ -20,8 +20,8 @@
 
 | Rol | Dosya | Durum | Kaynak |
 |---|---|---|---|
-| Profil · hero (4:5, 1600 × 2000) | `src/assets/profile/hero.jpg` | Yer tutucu (2026-11-29, `scripts/gorsel/yer-tutucu.mjs`); Talha'nın fotoğrafı bekleniyor | Bu proje için üretildi · sonra Talha Keskin |
-| Profil · hakkımda (3:2, 1800 × 1200) | `src/assets/profile/about.jpg` | Yer tutucu (aynı betik); D-10'da hakkımda sayfasında | Bu proje için üretildi · sonra Talha Keskin |
+| Profil · hero (4:5, 1280 × 1600) | `src/assets/profile/hero.jpg` | Gerçek fotoğraf (2026-11-30): CV portresinin dikey kırpımı | Talha Keskin, `CV-FOTO/talha-keskin-pp.jpeg` |
+| Profil · hakkımda (3:2, 1600 × 1067) | `src/assets/profile/about.jpg` | Gerçek fotoğraf (2026-11-30): aynı portrenin yatay kırpımı (V-06) | Talha Keskin, `CV-FOTO/talha-keskin-pp.jpeg` |
 
 ## Proje ekran görüntüleri
 

@@ -24,6 +24,8 @@ const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
   subsets: ["latin", "latin-ext"],
   weight: ["400"], // mono is only used at regular weight
+  // Small labels only: not preloaded, so it stays off the critical path (K-34). Still swaps in.
+  preload: false,
   display: "swap",
 });
 

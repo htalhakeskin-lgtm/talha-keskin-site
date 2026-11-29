@@ -63,7 +63,7 @@ test("BR-CV-005 / BR-ICR-001: the print page is noindex and has no phone number"
 
 test("BR-IMG-001: the about page shows the second photo", async ({ page }) => {
   await page.goto("/tr/hakkimda");
-  const photo = page.getByRole("img", { name: "Hasan Talha Keskin çalışma masasında" });
+  const photo = page.getByRole("img", { name: "Hasan Talha Keskin, yakın plan portre" });
   await expect(photo).toBeVisible();
   await expect(photo).toHaveAttribute("loading", "lazy");
 });
