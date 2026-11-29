@@ -93,7 +93,7 @@ Efor: P0 29 + P1 1 = 30 / 30.
 | Grup | Madde | Sonuç | Kanıt / not |
 |---|---|---|---|
 | 1 Mobil | 360–1536 px yatay kaydırma yok | ✅ | `responsive.spec` 14 rota × 6 genişlik (Chromium mobil + masaüstü) |
-| 1 Mobil | Gerçek iPhone ve Android'de ana akış | ⬜ | Elle yapılmalı (Talha). WebKit benzetimi Windows'ta güvenilir değil (innerWidth %80); Linux CI'da `iphone` projesi `workflow_dispatch` ile koşturuldu (aşağı) |
+| 1 Mobil | Gerçek iPhone ve Android'de ana akış | 🟡 | Benzetim: Linux CI'da WebKit `iphone` + Chromium `mobile` / `desktop` → 454 geçti, 0 hata ([run 46317664764](https://github.com/htalhakeskin-lgtm/talha-keskin-site/actions/runs/46317664764), 2026-11-30). Gerçek cihazda deneme elle (Talha) |
 | 2 Yasal | Gizlilik + çerez açıklaması yayında | ✅ | `/tr/gizlilik`, `/en/privacy`; aydınlatma metni n/a (form yok) |
 | 2 Yasal | Onaysız üçüncü taraf betik yok | ✅ | `quality.spec`: 5 sayfada başka kökene tek istek yok |
 | 2 Yasal | Yasal metin hukuki inceleme | ⬜ | Sahibinde; metin yalnızca sitenin yaptıklarını söylüyor (K-32) |
