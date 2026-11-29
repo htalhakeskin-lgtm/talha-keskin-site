@@ -19,7 +19,7 @@
     "olcum:js": "node scripts/olcum/ilk-yuk-js.mjs",
     "lighthouse": "lhci autorun",
     "analyze": "next analyze",
-    "check": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm test",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
     "prepare": "lefthook install"
   },
   "dependencies": {
