@@ -6,6 +6,11 @@
 export const publicRoutes = [
   "/tr",
   "/en",
+  "/tr/projeler",
+  "/en/projects",
+  "/tr/projeler/golden-borekcilik",
+  "/en/projects/edunex",
+  "/tr/projeler/butik-otel", // edge case: no year, no tech, no live address
   "/tr/stil", // review page (preview / local only)
   "/tr/bu-sayfa-yok", // 404 page
   "/en/no-such-page", // 404 page
@@ -21,7 +26,11 @@ export const reviewRoutes: readonly string[] = ["/tr/stil"];
 export const galleryRoutes: readonly string[] = [];
 
 /** Pairs of the same page in both locales: [tr, en]. Used by the language switcher spec. */
-export const localePairs: readonly (readonly [string, string])[] = [["/tr", "/en"]];
+export const localePairs: readonly (readonly [string, string])[] = [
+  ["/tr", "/en"],
+  ["/tr/projeler", "/en/projects"],
+  ["/tr/projeler/golden-borekcilik", "/en/projects/golden-borekcilik"],
+];
 
 /** Widths from 07-mobil §3. */
 export const widths = [360, 390, 768, 1024, 1280, 1536] as const;
