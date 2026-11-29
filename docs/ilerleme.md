@@ -1,13 +1,16 @@
 # İlerleme — Talha Keskin Kişisel Portfolyo
 
-> **Son güncelleme:** 2026-11-27 · **Faz:** 4 (Faz 3 tamam) · **Sıradaki dilim:** D-02
+> **Son güncelleme:** 2026-11-29 · **Faz:** 4 tamam → 5 (kalite kapıları) · **Sıradaki:** `/web-proje kalite`
 
 ## Şu an
 
-- **Etkin dilim:** — (D-02 sırada)
-- **Son yapılan:** Faz 3 kurulumu: Next.js 16.4.6 iskeleti, "Şartname kâğıdı" token'ları + IBM Plex, kabuk (başlık, JS'siz mobil menü, iletişim alt bilgisi + imza), 404, `/stil`, robots / sitemap / manifest / OG / favicon, güvenlik başlıkları, CI, sistem dosyaları, ADR-0001. Yerelde check + build + e2e (57 ✓) + Lighthouse + audit yeşil.
-- **Sıradaki adım:** `/web-proje devam` → D-02 çok dilli altyapı (next-intl, `/tr` `/en`, dil seçici, `NEXT_LOCALE`).
-- **Yayın (2026-11-28):** https://talha-keskin.vercel.app · GitHub CI yeşil · `main` korumalı (K-21). Önizleme izinleri: 6 / 7 canlıda (K-23).
+- **Durum:** D-01 … D-12 bitti ve yayında: https://talha-keskin.vercel.app (PR #6 – #14). Canlı siteye karşı işlev testleri 47 / 47 geçti (2026-11-29).
+- **Talha'dan beklenenler:**
+  1. Fotoğraflar: `src/assets/profile/hero.jpg` (4:5, ≥ 1600 × 2000) ve `about.jpg` (3:2, ≥ 1800 × 1200) — README → "Fotoğrafı değiştirme". Sonra `NEXT_PUBLIC_SITE_URL=https://talha-keskin.vercel.app pnpm build && pnpm cv:pdf` gerekmez (CV'de fotoğraf yok).
+  2. Canlı adresi olmayan 7 projenin gizlenmiş görselleri → `public/projects/<slug>/` (docs/proje-gorselleri.md), ardından `pnpm gorsel:manifest`.
+  3. Golden Börek: başlık değişikliği `main`'de (#141); imaj derlemesi ve sunucuda `deploy.sh` sende. Canlıya çıkınca `content/projects.ts` → `golden-borekcilik.preview.mode = "iframe"`, `pnpm embed:check`.
+  4. Karar: yazı tipi `display: "optional"` (lab LCP için) ve analitik (K-31) — "Bilinen sorunlar".
+- **Sıradaki adım:** `/web-proje kalite` (Faz 5: kalite kapılarının tamamı, gerçek cihazda deneme).
 
 ## Gözetimsiz çalışma notları
 

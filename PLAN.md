@@ -2,7 +2,7 @@
 
 | Alan | Bilgi |
 |---|---|
-| Belge sürümü | v0.4 |
+| Belge sürümü | v0.5 |
 | Tarih | 2026-11-27 |
 | Durum | Onaylandı · Geliştiriliyor · Yayında (kabuk) |
 | Kapsam seviyesi | S2 ([§2](#2-kapsam-seviyesi)) |
@@ -13,7 +13,7 @@
 | Kaynak kod | GitHub `htalhakeskin-lgtm`, açık depo (V-08) |
 | Sistem sürümü | web-proje 1.2.0 |
 
-> **Güncel durum:** Faz 3 tamam ve yayında: https://talha-keskin.vercel.app (kabuk). GitHub CI yeşil, `main` korumalı. Önizleme izinleri 7 projede birleşti, 6'sı canlıda (Golden Börek sunucu yayını bekliyor). Sıradaki dilim D-02 (çok dilli altyapı). Başlık ayarı kontrol listesi: [docs/onizleme-izinleri.md](docs/onizleme-izinleri.md). Proje görseli klasör kuralı: [docs/proje-gorselleri.md](docs/proje-gorselleri.md).
+> **Güncel durum:** Faz 4 tamam (2026-11-29): D-01 … D-12 yayında, https://talha-keskin.vercel.app. Sıradaki Faz 5 (kalite kapıları). Bekleyenler: Talha'nın fotoğrafları ve 7 projenin görselleri, Golden Börek sunucu yayını; açık karar: yazı tipi `optional` / analitik (K-31).
 >
 > **Konum notu (K-01):** Kullanıcı planı `PLAN.md` adıyla istedi. Bu dosya planın tek doğru kaynağıdır. `docs/proje-plani.md` yalnızca buraya yönlendirir.
 
@@ -602,6 +602,7 @@ Kapsam dışı maddeler [belgenin sonunda](#kapsam-dışı).
 | 2026-11-27 | v0.2 | Q-01…Q-05 cevapları işlendi; §5.5 adres ve önizleme izinleri, §5.6 proje görselleri eklendi; RSK-08, RSK-09; K-11…K-15 |
 | 2026-11-27 | v0.3 | Onaylandı; Faz 3 kararları K-16…K-19; ölçülen kontrastlar ve JS tabanı |
 | 2026-11-28 | v0.4 | Yayın ve önizleme izinleri: K-21…K-24; Q-06 kapandı |
+| 2026-11-29 | v0.5 | Faz 4 tamam: K-25…K-32 |
 
 ---
 
