@@ -1,6 +1,6 @@
 # İlerleme — Talha Keskin Kişisel Portfolyo
 
-> **Son güncelleme:** 2026-11-29 · **Faz:** 4 tamam → 5 (kalite kapıları) · **Sıradaki:** `/web-proje kalite`
+> **Son güncelleme:** 2026-11-30 · **Faz:** 5 (kalite kapıları işletildi) · **Sıradaki:** sahibindeki ⬜ maddeler, sonra `/web-proje portfolyo`
 
 ## Şu an
 
@@ -88,10 +88,40 @@ Efor: P0 29 + P1 1 = 30 / 30.
 
 ## Kalite kapısı raporu
 
-| Grup | Sonuç | Not |
-|---|---|---|
-| Faz 3 çıkış | ✅ (yerel) | `pnpm check` ✓ (9 birim testi) · `pnpm build` ✓ (tüm rotalar statik) · `pnpm test:e2e` 57 ✓ / 9 atlandı (tek koşan testler) · Lighthouse `/`: Perf 0,94 · A11y 1 · BP 1 (SEO 0,66 = noindex, beklenen) · `pnpm audit` temiz (2 gerekçeli istisna, K-18) · ilk yük JS tabanı 175 KB |
-| Faz 3 çıkış | ✅ (2026-11-28) | GitHub CI yeşil (static · e2e + Lighthouse · security); Vercel üretim `talha-keskin.vercel.app` 200, `index, follow`, `/stil` 404, güvenlik başlıkları canlıda |
+**Faz 5 — 2026-11-30.** Kapsam izlenebilirliği: §5'teki 12 P0 / P1 satırı ve §6'daki 8 P0 ekranın hepsi bir dilime bağlı ve ✅ (yukarıdaki tablolar). ✅ geçti · 🟡 kısmen / sahibinde · ⬜ elle, yapılmadı · n/a uygulanmaz.
+
+| Grup | Madde | Sonuç | Kanıt / not |
+|---|---|---|---|
+| 1 Mobil | 360–1536 px yatay kaydırma yok | ✅ | `responsive.spec` 14 rota × 6 genişlik (Chromium mobil + masaüstü) |
+| 1 Mobil | Gerçek iPhone ve Android'de ana akış | ⬜ | Elle yapılmalı (Talha). WebKit benzetimi Windows'ta güvenilir değil (innerWidth %80); Linux CI'da `iphone` projesi `workflow_dispatch` ile koşturuldu (aşağı) |
+| 2 Yasal | Gizlilik + çerez açıklaması yayında | ✅ | `/tr/gizlilik`, `/en/privacy`; aydınlatma metni n/a (form yok) |
+| 2 Yasal | Onaysız üçüncü taraf betik yok | ✅ | `quality.spec`: 5 sayfada başka kökene tek istek yok |
+| 2 Yasal | Yasal metin hukuki inceleme | ⬜ | Sahibinde; metin yalnızca sitenin yaptıklarını söylüyor (K-32) |
+| 3 SEO | sitemap, robots, canonical, title/description, og:image | ✅ | `seo.spec` 11 sayfa; canlıda 38 adres, `index, follow` |
+| 3 SEO | JSON-LD | ✅ / ⬜ | Person, WebSite, ProfilePage, BreadcrumbList, CreativeWork geçerli JSON (`contact-seo.spec`, `projects.spec`); Google Rich Results Test elle |
+| 3 SEO | Kırık bağlantı yok; 404 doğru | ✅ | `quality.spec`: site haritasındaki her sayfanın tüm iç bağlantıları 200; dış 10 bağlantı 200 (LinkedIn 999 = bot engeli); 404 rotaları 404 |
+| 3 SEO | Demo'da noindex, canlıda kaldırıldı | ✅ | `headers.spec` + canlı `index, follow` |
+| 4 Erişilebilirlik | axe ciddi / kritik yok | ✅ | 14 rota × 2 genişlik; Lighthouse a11y 1,00 |
+| 4 Erişilebilirlik | Klavye turu | ✅ | `quality.spec`: kısayol bağlantısı, 12 odak adımında görünür halka, filtre çipi, mobil menü Esc; önizleme penceresi Esc (`preview.spec`) |
+| 4 Erişilebilirlik | Kontrast: tüm token çiftleri AA | ✅ | `contrast.test` 15 çift (metin ≥ 4,5, sınır ≥ 3) |
+| 5 Performans | Lighthouse mobil | ✅ / 🟡 | Perf 0,93–1,00 · A11y 1 · BP 1 (SEO yalnızca canlıda indekslenir). Lab LCP fotoğraflı sayfalarda 2,9–3,2 sn (K-34) |
+| 5 Performans | İlk yük JS ≤ taban + 40 KB | ✅ | 195–198 KB / 215 KB |
+| 6 Güvenlik | Güvenlik başlıkları | ✅ | `headers.spec`; `frame-src` tam liste, `frame-ancestors 'none'` |
+| 6 Güvenlik | Depoda gizli bilgi yok (tüm geçmiş) | ✅ | gitleaks: no leaks |
+| 6 Güvenlik | Açıklı bağımlılık yok | ✅ | `pnpm audit` temiz |
+| 7 İşlevsellik | Demo senaryosu (PLAN §18) | ✅ | 11 adım `i18n`, `projects`, `preview`, `cv`, `contact-seo` speclerinde; canlıya karşı 47 / 47 |
+| 8 Testler | CI yeşil, izlenebilirlik | ✅ | 50 birim + ~330 e2e |
+| 9 İçerik | Yer tutucu yok; alt metinler; kaynak kaydı | 🟡 | Canlı adresi olmayan 7 projede ad plakası + "Ekran görüntüleri yakında eklenecek" (Talha'nın gizlenmiş görselleri bekleniyor); diğer her şey ✅ |
+| 9 İçerik | İmza | ✅ | Her sayfada "Created by Talha Keskin" |
+| 10 Belgeler | README, .env.example, plan, ilerleme | ✅ | |
+| 11 Yayın | Ortam değişkenleri, HTTPS | ✅ | Vercel üretim |
+| 11 Yayın | Alan adı | n/a | `vercel.app` (K-21) |
+| 11 Yayın | Uptime / hata izleme | ⬜ | Hesap gerektiriyor (Talha): ör. UptimeRobot `https://talha-keskin.vercel.app/tr` |
+| 11 Yayın | Search Console + Bing, sitemap gönderimi | ⬜ | Talha'nın Google / Microsoft hesabı gerekli |
+| 12 Portfolyo | `portfolyo/` çıktıları | ⬜ | Faz 7 |
+| 13 Görsel | Konsept, stil karosu, GK maddeleri | ✅ | Her dilimde 1440 + 390 incelemesi (Görsel inceleme tablosu); açık GK: yalnızca GK-17 (7 proje görseli) |
+| 13 Görsel | Keskinlik, kırık / tekrar görsel yok | ✅ | `gorsel-kalitesi.spec` (gerçek fotoğraf dahil) |
+| 13 Görsel | Görsel kaynak kaydı | ✅ | `docs/gorsel-kaynaklari.md` |
 
 ## Bilinen sorunlar
 
@@ -100,6 +130,7 @@ Efor: P0 29 + P1 1 = 30 / 30.
 - Bütçe deposunun PR iş akışında e2e 2 Kasım'dan beri her seferinde iptal (muhtemelen aynı pnpm sinyal sorunu, K-24); düzeltme önerisi açık.
 - Bütçe yerel kopyasında gönderilmemiş bir docs commit'i (`778b4ac`) ve çakışan yerel docs değişiklikleri var; yerel kopyaya dokunulmadı.
 - VetFlow'da `frame-ancestors` yok: herkes çerçeveleyebiliyor (tıklama tuzağı). Kontrol listesinde sıkılaştırma önerildi.
+- WebKit (Playwright) Windows'ta mobil benzetimde `innerWidth`'i %80 raporluyor; bu makinedeki `iphone` sonuçları geçersiz. CSP `upgrade-insecure-requests` artık yalnızca Vercel'de (http test sunucusunda WebKit CSS'i https'e yükseltip sayfayı stilsiz bırakıyordu).
 - Lighthouse mobil (lab, 3 koşu medyanı, 2026-11-30): `/tr` 0,93 · LCP 3,2 sn; `/en/projects` 1,00 · 0,77 sn; `/tr/hakkimda` 0,95 · 2,86 sn. Kalan gecikme yalnızca fotoğrafın LCP olduğu sayfalarda ve benzetimden (kısıtlamasız ölçümde fotoğraf 0,28 sn'de yükleniyor). `swap` / `optional` farkı ölçülemedi → tema korundu (K-34).
 
 ## Dersler
