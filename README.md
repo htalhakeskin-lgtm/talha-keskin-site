@@ -72,7 +72,17 @@ Stil karosu: `http://localhost:3000/stil` (üretimde kapalı).
 
 `content/profile.ts`: ad, unvan, tanıtım, e-posta, GitHub, LinkedIn, müsaitlik, eğitim. **Telefon alanı yoktur ve eklenmez** (BR-ICR-001; test eder).
 
-Fotoğrafı değiştirme (D-04) ve CV'yi yenileme (D-10) adımları ilgili dilimlerle eklenecek.
+### Fotoğrafı değiştirme
+
+Şu an iki **yer tutucu** var: `src/assets/profile/hero.jpg` ve `about.jpg`.
+
+1. Hero: dikey 4:5, en az **1600 × 2000** px. Hakkımda: yatay 3:2, en az **1800 × 1200** px. İki rol için iki ayrı dosya ya da aynı çekimin iki farklı kırpımı (aynı dosya iki yerde kullanılmaz).
+2. Önerilen ışık ve zemin: sade, açık nötr zemin, yumuşak gün ışığı, belden yukarı (konsept "Şartname kâğıdı").
+3. Dosyaları **aynı adla** üzerine yaz. Kodda değişiklik gerekmez; boyutlar, bulanık yer tutucu ve AVIF / WebP sürümleri derlemede üretilir.
+4. `pnpm test`: boyut, oran, iki dosyanın farklı olduğu ve konum (GPS) bilgisi olmadığı denetlenir. `pnpm gorsel:kontrol src/assets/profile` ile temas sayfasına bak.
+5. Alt metinler `content/profile.ts` → `photo` (TR / EN).
+
+CV'yi yenileme adımları D-10 ile eklenecek.
 
 ## Yayın
 
