@@ -7,6 +7,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
+      "@content": fileURLToPath(new URL("./content/index.ts", import.meta.url)),
       // "server-only" throws outside React Server Components; tests import server modules directly.
       "server-only": fileURLToPath(new URL("./tests/stubs/empty.ts", import.meta.url)),
     },
@@ -14,7 +15,7 @@ export default defineConfig({
   test: {
     // next-intl ships ESM that imports "next/navigation" without an extension; let Vite resolve it.
     server: { deps: { inline: ["next-intl"] } },
-    include: ["src/**/*.test.{ts,tsx}", "tests/integration/**/*.test.ts"],
+    include: ["src/**/*.test.{ts,tsx}", "content/**/*.test.ts", "tests/integration/**/*.test.ts"],
     environment: "node",
     env: {
       TZ: "Europe/Istanbul",

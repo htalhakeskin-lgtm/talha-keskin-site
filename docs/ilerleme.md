@@ -20,7 +20,7 @@
 |---|---|---|---|---|---|---|---|
 | D-01 | Tasarım sistemi + kabuk (başlık, mobil menü, alt bilgi + imza, 404, `/stil`, güvenlik başlıkları) | Z-çekirdek · REQ-001 · SCR-006, SCR-008 | M | P0 | ✅ Faz 3 ile | ✅ | responsive, seo, headers, gorsel-kalitesi, robots |
 | D-02 | **Çok dilli altyapı**: next-intl, `/tr` `/en`, yerelleştirilmiş yollar, kök yönlendirme, dil seçici, `NEXT_LOCALE` hatırlama, hreflang | X-PRT-09 · REQ-002 · BR-I18N-002…005 | M | P0 | ✅ | ✅ | messages.test (3), i18n.spec (8), responsive/seo/headers iki dilde |
-| D-03 | **İki dilli içerik verisi**: Zod şemalı `content/*.ts`, 15 proje TR + EN, telefon alanı yok | X-PRT-09b · REQ-003 · BR-I18N-001, 006 · BR-ICR-001 | M | P0 | ⏳ | — | — |
+| D-03 | **İki dilli içerik verisi**: Zod şemalı `content/*.ts`, 15 proje TR + EN, telefon alanı yok | X-PRT-09b · REQ-003 · BR-I18N-001, 006 · BR-ICR-001 | M | P0 | ✅ | n/a (veri) | content.test (11): iki dil dolu, sözlük, BR-PRJ-001/002, Q-02, telefon taraması |
 | D-04 | **Fotoğraf**: iki yer tutucu, `next/image`, hero `priority`, hakkımda tembel, iki dilli alt metin, değiştirme kılavuzu | N-01 · REQ-004 · BR-IMG-001…004 | S | P0 | ⏳ | — | — |
 | D-05 | Ana sayfa: hero, kanıt şeridi, hikâye akışı, çalışma biçimi, iletişim | Z-07, N-02 · REQ-005 · SCR-001 | M | P0 | ⏳ | — | — |
 | D-06 | Proje listesi + filtre (URL'de) + yetkinlik haritası + öne çıkanlar | X-PRT-02, N-03 · REQ-006 · SCR-002 · BR-PRJ-002, 003 | M | P0 | ⏳ | — | — |
