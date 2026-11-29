@@ -29,4 +29,11 @@
 
 | Proje | Dosyalar | Kaynak | Tarih |
 |---|---|---|---|
-| — | — | — | — |
+| butce-takip | desktop-01.webp, mobile-01.webp | Canlı sitenin otomatik çekimi (`pnpm screenshots:projects`), 2x, WebP | 2026-11-29 |
+| diyetisyen | desktop-01.webp, mobile-01.webp | Canlı sitenin otomatik çekimi (`pnpm screenshots:projects`), 2x, WebP | 2026-11-29 |
+| golden-borekcilik | desktop-01.webp, mobile-01.webp | Canlı sitenin otomatik çekimi (`pnpm screenshots:projects`), 2x, WebP | 2026-11-29 |
+| kartela | desktop-01.webp, mobile-01.webp | Canlı sitenin otomatik çekimi (`pnpm screenshots:projects`), 2x, WebP | 2026-11-29 |
+| levha | desktop-01.webp, mobile-01.webp | Canlı sitenin otomatik çekimi (`pnpm screenshots:projects`), 2x, WebP | 2026-11-29 |
+| nail-art-studios | desktop-01.webp, mobile-01.webp | Canlı sitenin otomatik çekimi (`pnpm screenshots:projects`), 2x, WebP | 2026-11-29 |
+| revnak | desktop-01.webp, mobile-01.webp | Canlı sitenin otomatik çekimi (`pnpm screenshots:projects`), 2x, WebP | 2026-11-29 |
+| vetflow | desktop-01.webp, mobile-01.webp | Canlı sitenin otomatik çekimi (`pnpm screenshots:projects`), 2x, WebP | 2026-11-29 |

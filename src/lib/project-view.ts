@@ -4,6 +4,7 @@ import { l, type Project, projects, sectorLabels, skillName, skills, statusLabel
 
 import type { CardData } from "@/components/projects/project-card";
 import type { AppLocale } from "@/i18n/routing";
+import { projectCover } from "@/lib/project-images";
 
 /** Content → localized, serialisable view data for cards and filters (no content in the client). */
 export function toCardData(project: Project, locale: AppLocale): CardData {
@@ -17,6 +18,7 @@ export function toCardData(project: Project, locale: AppLocale): CardData {
     sector: project.sector,
     tech: project.tech,
     techNames: project.tech.map(skillName),
+    cover: projectCover(project.slug),
   };
 }
 

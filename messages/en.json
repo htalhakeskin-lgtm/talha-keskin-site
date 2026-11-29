@@ -63,6 +63,13 @@
       "title": "Technologies I use",
       "hint": "Tap a technology to list the projects built with it.",
       "projectCount": "{count, plural, one {# project} other {# projects}}"
+    },
+    "desk": {
+      "eyebrow": "03 · Preview desk",
+      "title": "Try it without leaving",
+      "notes": "Spec notes",
+      "note": "Note {n}",
+      "more": "Project details"
     }
   },
   "NotFound": {
@@ -112,5 +119,24 @@
     "previous": "Previous project",
     "next": "Next project",
     "imagesSoon": "Screenshots will be added soon."
+  },
+  "Preview": {
+    "region": "Live preview",
+    "start": "Start the preview",
+    "device": "View",
+    "desktop": "Desktop",
+    "mobile": "Phone",
+    "loading": "Loading the site…",
+    "failed": "The preview could not be opened.",
+    "openSite": "Open the site in a new tab",
+    "close": "Close the preview",
+    "frameTitle": "{name} live preview",
+    "hint": "The site opens inside this page. Admin panel sign-ins do not work in the preview.",
+    "gallery": "Screenshots",
+    "desktopShot": "{name}, desktop screenshot {n}",
+    "mobileShot": "{name}, phone screenshot {n}",
+    "noImages": "Screenshots will be added soon.",
+    "noLiveUrl": "This project has no public address; screenshots are shown instead.",
+    "poster": "Screenshot of the {name} home page"
   }
 }

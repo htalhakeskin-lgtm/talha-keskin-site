@@ -63,6 +63,13 @@
       "title": "Kullandığım teknolojiler",
       "hint": "Bir teknolojiye dokunun; onunla yapılan projeler listelensin.",
       "projectCount": "{count, plural, one {# proje} other {# proje}}"
+    },
+    "desk": {
+      "eyebrow": "03 · Önizleme masası",
+      "title": "Siteden çıkmadan deneyin",
+      "notes": "Şartname notları",
+      "note": "Not {n}",
+      "more": "Projenin ayrıntıları"
     }
   },
   "NotFound": {
@@ -112,5 +119,24 @@
     "previous": "Önceki proje",
     "next": "Sonraki proje",
     "imagesSoon": "Ekran görüntüleri yakında eklenecek."
+  },
+  "Preview": {
+    "region": "Canlı önizleme",
+    "start": "Önizlemeyi başlat",
+    "device": "Görünüm",
+    "desktop": "Masaüstü",
+    "mobile": "Telefon",
+    "loading": "Site yükleniyor…",
+    "failed": "Önizleme açılamadı.",
+    "openSite": "Siteyi yeni sekmede aç",
+    "close": "Önizlemeyi kapat",
+    "frameTitle": "{name} canlı önizleme",
+    "hint": "Site bu sayfanın içinde açılır. Yönetim paneli girişleri önizlemede çalışmaz.",
+    "gallery": "Ekran görüntüleri",
+    "desktopShot": "{name}, masaüstü ekran görüntüsü {n}",
+    "mobileShot": "{name}, telefon ekran görüntüsü {n}",
+    "noImages": "Ekran görüntüleri yakında eklenecek.",
+    "noLiveUrl": "Bu projenin herkese açık bir adresi yok; ekran görüntüleri gösteriliyor.",
+    "poster": "{name} ana sayfasının ekran görüntüsü"
   }
 }

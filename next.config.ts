@@ -1,15 +1,25 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
+import { projectsRaw } from "./content/projects";
+
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 /**
  * Security headers for every response (11-guvenlik §8, NFR-04). All pages are static, so the CSP
  * is static too (no per-request nonce). The portfolio itself may never be framed
  * (frame-ancestors 'none' + X-Frame-Options); it frames the projects instead.
- * frame-src is filled from the projects' live origins in the live preview slice (D-08,
- * BR-PRV-004); until then nothing may be framed.
+ * frame-src lists exactly the live origins of projects previewed in an iframe (BR-PRV-004): no
+ * wildcard, nothing else may be framed.
  */
+const previewOrigins = [
+  ...new Set(
+    projectsRaw
+      .filter((p) => p.preview.mode === "iframe" && p.liveUrl)
+      .map((p) => new URL(p.liveUrl ?? "").origin),
+  ),
+];
+
 const csp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'", // static pages cannot carry a per-request nonce (GV-03)
@@ -17,7 +27,7 @@ const csp = [
   "img-src 'self' blob: data:",
   "font-src 'self'",
   "connect-src 'self'",
-  "frame-src 'none'",
+  previewOrigins.length > 0 ? `frame-src ${previewOrigins.join(" ")}` : "frame-src 'none'",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

@@ -61,6 +61,21 @@ jobs:
         with:
           { name: lighthouse, path: .lighthouseci, retention-days: 7, if-no-files-found: ignore }
 
+  # Weekly (and on demand): are the live previews still allowed by every project? (BR-PRV-001)
+  embed:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PORTFOLIO_ORIGINS: ${{ vars.PORTFOLIO_ORIGINS || 'https://talha-keskin.vercel.app' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm embed:check
+
   security:
     runs-on: ubuntu-latest
     timeout-minutes: 10

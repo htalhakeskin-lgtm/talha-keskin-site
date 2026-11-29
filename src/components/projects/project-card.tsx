@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { Link } from "@/i18n/navigation";
 
 /**
@@ -15,6 +17,7 @@ export type CardData = {
   sector: string;
   tech: readonly string[]; // keys, for filtering
   techNames: readonly string[]; // display names, in the same order
+  cover: { src: string; width: number; height: number; blurDataURL: string } | null;
 };
 
 /** BR-PRJ-004: the status is visible on every card and detail page. "Live" carries the accent dot. */
@@ -34,16 +37,16 @@ export function StatusBadge({ status, label }: { status: string; label: string }
 }
 
 /**
- * Cover until real screenshots arrive (D-09, docs/proje-gorselleri.md): the project name set as a
- * spec-sheet plate. Decorative — the card's heading already names the project.
+ * Fallback cover when a project has no screenshot yet (BR-IMG-005, docs/proje-gorselleri.md):
+ * the project name set as a spec-sheet plate. Decorative — the card's heading names the project.
  */
 export function ProjectCoverPlate({ name, large = false }: { name: string; large?: boolean }) {
   return (
     <div
       aria-hidden="true"
-      // Large (featured lead): the cover grows to fill the card next to the stacked small cards.
-      className={`spec-grid flex aspect-[16/10] items-end border-b bg-surface-muted p-4 md:p-6 ${
-        large ? "lg:aspect-auto lg:min-h-0 lg:flex-1" : ""
+      // Large (featured lead): image left, text right on wide screens.
+      className={`spec-grid flex aspect-[16/10] shrink-0 items-end border-b bg-surface-muted p-4 md:p-6 ${
+        large ? "lg:w-3/5 lg:border-r lg:border-b-0" : ""
       }`}
     >
       <span
@@ -69,9 +72,35 @@ export function ProjectCard({
   const shown = project.techNames.slice(0, MAX_TECH);
   const hidden = project.techNames.length - shown.length;
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-md border bg-surface transition-colors hover:border-border-strong">
-      <ProjectCoverPlate name={project.name} large={large} />
-      <div className={`flex flex-col p-5 ${large ? "" : "flex-1"}`}>
+    <article
+      className={`group relative flex h-full flex-col overflow-hidden rounded-md border bg-surface transition-colors hover:border-border-strong ${
+        large ? "lg:flex-row" : ""
+      }`}
+    >
+      {project.cover ? (
+        <div
+          className={`relative aspect-[16/10] shrink-0 overflow-hidden border-b bg-surface-muted ${
+            large ? "lg:w-3/5 lg:border-r lg:border-b-0" : ""
+          }`}
+        >
+          <Image
+            src={project.cover.src}
+            alt=""
+            fill
+            placeholder="blur"
+            blurDataURL={project.cover.blurDataURL}
+            sizes={
+              large
+                ? "(min-width: 1024px) 40vw, 100vw"
+                : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            }
+            className="object-cover object-top transition-transform duration-300 group-hover:-translate-y-1 motion-reduce:transition-none"
+          />
+        </div>
+      ) : (
+        <ProjectCoverPlate name={project.name} large={large} />
+      )}
+      <div className={`flex flex-1 flex-col p-5 ${large ? "lg:justify-center lg:p-8" : ""}`}>
         <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-muted-foreground">
           <span>{project.year ?? "—"}</span>
           <StatusBadge status={project.status} label={project.statusLabel} />
