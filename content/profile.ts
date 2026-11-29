@@ -33,8 +33,8 @@ export const profileRaw: Profile = {
   photo: {
     heroAlt: { tr: "Hasan Talha Keskin'in portresi", en: "Portrait of Hasan Talha Keskin" },
     aboutAlt: {
-      tr: "Hasan Talha Keskin çalışma masasında",
-      en: "Hasan Talha Keskin at his desk",
+      tr: "Hasan Talha Keskin, yakın plan portre",
+      en: "Hasan Talha Keskin, close-up portrait",
     },
   },
 };

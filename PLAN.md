@@ -594,6 +594,7 @@ Kapsam dışı maddeler [belgenin sonunda](#kapsam-dışı).
 | K-31 | 2026-11-29 | Analitik (Vercel Web Analytics) bu sürümde **açılmadı**: panelde etkinleştirme ve `@vercel/analytics` gerektiriyor; gizlilik metni "analitik yok" diyor. Paylaşım görseli yerleşik yazı tipiyle (Plex TTF eklenmedi). İkisi P2 | Gizlilik metninin gerçeği söylemesi; kapsam |
 | K-32 | 2026-11-29 | Yasal şablon (`content/yasal/`) kaldırıldı; gizlilik metni `content/legal/privacy.ts`'te sitenin gerçekte yaptıklarıyla yazıldı (hukuki inceleme yapılmadı) | Şablonun anlatmadığı / sitede olmayan işlemleri anlatmamak |
 | K-33 | 2026-11-29 | K-18 geri alındı: `@lhci/cli` 0.16.1 kurulabiliyor; `overrides` ve `extract-zip` audit istisnaları kaldırıldı, `pnpm audit` temiz | Geçici çözüm artık gereksiz |
+| K-34 | 2026-11-30 | Fotoğraf: CV portresi (`CV-FOTO/talha-keskin-pp.jpeg`, 1600 × 1600) iki kırpım (hero 1280 × 1600, hakkımda 1600 × 1067); en düşük ölçüler gösterim ihtiyacına göre 1200 × 1500 / 1500 × 1000 (GK-04 testi geçiyor). Yazı tipi: ölçüm `swap` / `optional` arasında LCP farkı göstermedi → `swap` kalır (tema korunur), Mono önyüklenmez (~0,1 sn). VetFlow'a `frame-ancestors` eklendi | Kullanıcı kararı; ölçüm |
 
 **Değişiklik kaydı:**
 

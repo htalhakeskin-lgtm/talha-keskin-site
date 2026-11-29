@@ -6,10 +6,10 @@
 
 - **Durum:** D-01 … D-12 bitti ve yayında: https://talha-keskin.vercel.app (PR #6 – #14). Canlı siteye karşı işlev testleri 47 / 47 geçti (2026-11-29).
 - **Talha'dan beklenenler:**
-  1. Fotoğraflar: `src/assets/profile/hero.jpg` (4:5, ≥ 1600 × 2000) ve `about.jpg` (3:2, ≥ 1800 × 1200) — README → "Fotoğrafı değiştirme". Sonra `NEXT_PUBLIC_SITE_URL=https://talha-keskin.vercel.app pnpm build && pnpm cv:pdf` gerekmez (CV'de fotoğraf yok).
+  1. ✅ Fotoğraflar CV portresinden alındı (K-34).
   2. Canlı adresi olmayan 7 projenin gizlenmiş görselleri → `public/projects/<slug>/` (docs/proje-gorselleri.md), ardından `pnpm gorsel:manifest`.
   3. Golden Börek: başlık değişikliği `main`'de (#141); imaj derlemesi ve sunucuda `deploy.sh` sende. Canlıya çıkınca `content/projects.ts` → `golden-borekcilik.preview.mode = "iframe"`, `pnpm embed:check`.
-  4. Karar: yazı tipi `display: "optional"` (lab LCP için) ve analitik (K-31) — "Bilinen sorunlar".
+  4. ✅ Yazı tipi kararı ölçümle verildi (K-34). Açık: analitik (K-31).
 - **Sıradaki adım:** `/web-proje kalite` (Faz 5: kalite kapılarının tamamı, gerçek cihazda deneme).
 
 ## Gözetimsiz çalışma notları
@@ -100,7 +100,7 @@ Efor: P0 29 + P1 1 = 30 / 30.
 - Bütçe deposunun PR iş akışında e2e 2 Kasım'dan beri her seferinde iptal (muhtemelen aynı pnpm sinyal sorunu, K-24); düzeltme önerisi açık.
 - Bütçe yerel kopyasında gönderilmemiş bir docs commit'i (`778b4ac`) ve çakışan yerel docs değişiklikleri var; yerel kopyaya dokunulmadı.
 - VetFlow'da `frame-ancestors` yok: herkes çerçeveleyebiliyor (tıklama tuzağı). Kontrol listesinde sıkılaştırma önerildi.
-- Lighthouse mobil (lab, yavaş 4G benzetimi, 2026-11-29): performans 0,92–0,95, erişilebilirlik 1, en iyi uygulamalar 1; **LCP 3,0–3,4 sn (hedef < 2,5 sn)**. Kırılım: TTFB ~0,46 sn, render gecikmesi 1,5–2,9 sn (metin LCP'li `/en/projects`'te bile) → yazı tipi değişimi ve hidrasyon. Plex Sans değişken dosyaya indirildi (K-30). Kalan seçenek `display: "optional"` (yavaş ağda ilk ziyarette Plex görünmeyebilir); tasarım ödünleşimi olduğu için Talha'nın kararına bırakıldı. Gerçek kullanıcı ölçümü (Speed Insights) için analitik açılmalı (K-31).
+- Lighthouse mobil (lab, 3 koşu medyanı, 2026-11-30): `/tr` 0,93 · LCP 3,2 sn; `/en/projects` 1,00 · 0,77 sn; `/tr/hakkimda` 0,95 · 2,86 sn. Kalan gecikme yalnızca fotoğrafın LCP olduğu sayfalarda ve benzetimden (kısıtlamasız ölçümde fotoğraf 0,28 sn'de yükleniyor). `swap` / `optional` farkı ölçülemedi → tema korundu (K-34).
 
 ## Dersler
 
