@@ -37,6 +37,8 @@ jobs:
       - run: pnpm lint
       - run: pnpm format:check
       - run: pnpm test
+      # BR-CV-004: warns when the CV sources changed but public/cv/*.pdf was not regenerated.
+      - run: pnpm cv:check
 
   e2e:
     runs-on: ubuntu-latest

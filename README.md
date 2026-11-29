@@ -45,6 +45,7 @@ Stil karosu: `http://localhost:3000/stil` (üretimde kapalı).
 | `pnpm screenshots` | Portfolyo ekran görüntüleri |
 | `pnpm embed:check` | Canlı projelerin önizlemeye izin verip vermediğini denetler |
 | `pnpm screenshots:projects` | Canlı projelerin ekranlarını `public/projects/` altına çeker (var olanın üstüne yazmaz) |
+| `pnpm cv:pdf` · `pnpm cv:check` | CV PDF'lerini üretir · içerikten eski mi denetler |
 | `pnpm gorsel:manifest` | Proje görsellerinin adını denetler, üst veriyi temizler, boyut manifestini yazar |
 
 ## Ortam değişkenleri
@@ -85,7 +86,16 @@ Stil karosu: `http://localhost:3000/stil` (üretimde kapalı).
 4. `pnpm test`: boyut, oran, iki dosyanın farklı olduğu ve konum (GPS) bilgisi olmadığı denetlenir. `pnpm gorsel:kontrol src/assets/profile` ile temas sayfasına bak.
 5. Alt metinler `content/profile.ts` → `photo` (TR / EN).
 
-CV'yi yenileme adımları D-10 ile eklenecek.
+### CV'yi yenileme
+
+CV PDF'leri sitenin içeriğinden üretilir (telefon numarası içeremez). İçerik değişince:
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://talha-keskin.vercel.app pnpm build   # PDF'teki adres üretim adresi olmalı
+pnpm cv:pdf                                                      # public/cv/*.pdf (≤ 300 KB, ≤ 2 sayfa)
+```
+
+Ardından `public/cv/` klasörünü commit et. Betik, sayfada `localhost` geçiyorsa PDF üretmeyi reddeder. CI'daki `pnpm cv:check`, içerik değişip PDF değişmediyse uyarı verir.
 
 ## Yayın
 

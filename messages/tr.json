@@ -13,7 +13,8 @@
     "home": "Ana sayfa",
     "projects": "Projeler",
     "about": "Hakkımda",
-    "contact": "İletişim"
+    "contact": "İletişim",
+    "cv": "CV indir"
   },
   "LocaleSwitcher": {
     "label": "Dil: {current}",
@@ -138,5 +139,34 @@
     "noImages": "Ekran görüntüleri yakında eklenecek.",
     "noLiveUrl": "Bu projenin herkese açık bir adresi yok; ekran görüntüleri gösteriliyor.",
     "poster": "{name} ana sayfasının ekran görüntüsü"
+  },
+  "About": {
+    "metaTitle": "Hakkımda ve CV",
+    "metaDescription": "Hasan Talha Keskin: eğitim, staj, serbest çalışma ve yetkinlikler. CV'yi PDF olarak indirin.",
+    "eyebrow": "Hakkımda",
+    "title": "Hakkımda",
+    "education": "Eğitim",
+    "graduated": "Mezun",
+    "experience": "Deneyim",
+    "skills": "Yetkinlikler",
+    "contact": "İletişim",
+    "cvTitle": "CV",
+    "cvBody": "Bu sayfadaki bilgilerin iki sayfalık PDF hâli. Telefon numarası içermez; iletişim e-posta üzerinden.",
+    "cvDownload": "CV indir",
+    "cvMeta": "PDF, {size} KB"
+  },
+  "Cv": {
+    "metaTitle": "CV (yazdırma)",
+    "profile": "Profil",
+    "contact": "İletişim",
+    "education": "Eğitim",
+    "experience": "Deneyim",
+    "projects": "Seçili projeler",
+    "skills": "Yetkinlikler",
+    "updated": "Güncelleme: {date}",
+    "role": "Rol",
+    "live": "Canlı",
+    "web": "Portfolyo",
+    "ongoing": "bugün"
   }
 }

@@ -15,7 +15,7 @@ export async function SiteFooter() {
   const t = await getTranslations("Footer");
   const year = new Date().getFullYear();
   return (
-    <footer id="iletisim" className="border-t bg-surface-muted">
+    <footer id="iletisim" className="border-t bg-surface-muted print:hidden">
       <div className="mx-auto max-w-content px-4 py-12 md:px-8 md:py-16">
         <p className="eyebrow">{t("contact")}</p>
         <a

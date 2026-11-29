@@ -27,7 +27,7 @@
 | D-07 | Proje detayı (vaka şablonu, önceki / sonraki) | X-PRT-01 · REQ-007 · SCR-003 · BR-PRJ-001, 004 | M | P0 | ✅ (önizleme alanı D-08) | ✅ | projects.spec (canlı bağlantı, BR-PRJ-001, breadcrumb + JSON-LD, sonraki) |
 | D-08 | Canlı önizleme: başlat düğmesi, masaüstü / telefon, pencere, zaman aşımı, yedek galeri, açıklamalı masa | N-04 · REQ-008 · BR-PRV-002…004 | M | P0 | ✅ | ✅ | preview.spec (5, sahte canlı site), headers.spec (frame-src) |
 | D-09 | Önizleme izinleri + görseller: `embed:check` (her köken), `gorsel:manifest` (adlandırma denetimi, EXIF temizliği, yer tutucu), `screenshots:projects` (yalnızca canlı, üstüne yazmaz). Kontrol listesi ve klasör kuralı belgeleri ✅ hazır | N-05 · REQ-009 · BR-PRV-001 · BR-IMG-005…007 | S | P0 | ✅ (8 canlı projenin 16 ekranı alındı) | n/a | embed-check.test (3); `embed:check` canlıda 7/7 ✅ |
-| D-10 | **CV**: hakkımda sayfası, yazdırma sayfası, `cv:pdf` betiği, dile göre indirme | X-PRT-07 · REQ-010 · SCR-004, SCR-007 · BR-CV-001…005 | M | P0 | ⏳ | — | — |
+| D-10 | **CV**: hakkımda sayfası, yazdırma sayfası, `cv:pdf` betiği, dile göre indirme | X-PRT-07 · REQ-010 · SCR-004, SCR-007 · BR-CV-001…005 | M | P0 | ✅ (TR 126 KB · EN 100 KB, 2'şer sayfa) | ✅ | cv.spec (6) |
 | D-11 | İletişim (kopyala + mailto) + gizlilik sayfası + SEO katmanı (JSON-LD, OG, sitemap denetimi) | Z-12, N-06 · REQ-011 · SCR-005 | M | P0 | ⏳ | — | — |
 | D-12 | Müsaitlik satırı + cila (hareket, boş durumlar, mikro metin) | X-PRT-05 · REQ-012 | S | P1 | ⏳ | — | — |
 
@@ -77,6 +77,8 @@ Efor: P0 29 + P1 1 = 30 / 30.
 | 2026-11-29 | D-08 / ana sayfa | GK-03 | REVNAK ekranı hem kart kapağı hem masa posteri | ✅ masa, öne çıkanlarda olmayan VetFlow'u gösteriyor |
 | 2026-11-29 | D-09 / Bütçe | — | Bütçe'nin canlı kökü giriş sayfası; kapak zayıf | ⏳ Talha `public/projects/butce-takip/cover.webp` verebilir |
 | 2026-11-29 | D-07 / detay 390 + 1440 | GK-08, GK-10 | Satır uzunluğu metin genişliğinde, numaralı kararlar mono vurguyla; dokunma hedefleri (breadcrumb, teknoloji çipi) ≥ 44 px | ✅ |
+| 2026-11-29 | D-10 / CV PDF | — | İlk üretilen PDF'te portfolyo adresi `localhost:3000` idi (yerel `.env.local` ile derlenmiş) | ✅ betik `localhost` görürse reddediyor; üretim adresiyle yeniden üretildi |
+| 2026-11-29 | D-10 / `/tr/hakkimda` 1440 + 390 | GK-03, GK-11 | İkinci fotoğraf ayrı dosya ve kırpım; deneyim listesi ile eğitim / yetkinlik sütunu farklı düzende | ✅ |
 | 2026-11-29 | D-02 / `/tr`, `/en` 390 + 1440 | GK-14, GK-15 | Dil seçici çerçeveli ikincil düğme (TR / EN, ≥ 44 px), hero'da tek birincil eylem; başlık tek satır | ✅ |
 
 ## Kalite kapısı raporu
