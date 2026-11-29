@@ -12,6 +12,10 @@ updates:
         update-types: [minor, patch]
     commit-message: { prefix: build, prefix-development: build, include: scope }
     open-pull-requests-limit: 5
+    ignore:
+      # Node 24 project (.nvmrc, engines.node): its types stay on 24.x.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
@@ -21,7 +25,3 @@ updates:
       actions:
         patterns: ["*"]
     commit-message: { prefix: ci }
-
-  - package-ecosystem: docker-compose
-    directory: /
-    schedule: { interval: monthly }
