@@ -45,3 +45,44 @@ export function formatYearRange(start: number, end: number | null): string {
   if (end === null) return `${start}${EN_DASH}`;
   return start === end ? String(start) : `${start}${EN_DASH}${end}`;
 }
+
+const MONTH_FORMAT: Record<AppLocale, Intl.DateTimeFormat> = {
+  tr: new Intl.DateTimeFormat(INTL_LOCALE.tr, { month: "long", timeZone: "UTC" }),
+  en: new Intl.DateTimeFormat(INTL_LOCALE.en, { month: "long", timeZone: "UTC" }),
+};
+
+/** "2026-07" → "Temmuz" / "July"; "2026" → "" (no invented months). */
+function monthName(value: string, locale: AppLocale): string {
+  const [year, month] = value.split("-");
+  if (!month) return "";
+  return MONTH_FORMAT[locale].format(new Date(Date.UTC(Number(year), Number(month) - 1, 15)));
+}
+
+/**
+ * A period with the precision the source gives (content uses "YYYY" or "YYYY-MM"):
+ * ("2024", "2026") → "2024–2026" · ("2026-07", "2026-08") → "Temmuz–Ağustos 2026" ·
+ * ("2026", null) → "2026–<ongoing>" · ("2026", "2026") → "2026".
+ */
+export function formatPeriod(
+  start: string,
+  end: string | null,
+  locale: AppLocale,
+  ongoing: string,
+): string {
+  const startYear = start.slice(0, 4);
+  if (end === null) {
+    const month = monthName(start, locale);
+    return `${month ? `${month} ` : ""}${startYear}${EN_DASH}${ongoing}`;
+  }
+  const endYear = end.slice(0, 4);
+  const startMonth = monthName(start, locale);
+  const endMonth = monthName(end, locale);
+  if (startMonth && endMonth && startYear === endYear) {
+    return startMonth === endMonth
+      ? `${startMonth} ${startYear}`
+      : `${startMonth}${EN_DASH}${endMonth} ${startYear}`;
+  }
+  const from = startMonth ? `${startMonth} ${startYear}` : startYear;
+  const to = endMonth ? `${endMonth} ${endYear}` : endYear;
+  return from === to ? from : `${from}${EN_DASH}${to}`;
+}

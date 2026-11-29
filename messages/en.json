@@ -33,7 +33,25 @@
     "eyebrow": "Full stack · {location}",
     "title": "I learn how a business really works and turn it into <accent>working</accent> software.",
     "lead": "{name} · {title}. Websites, admin panels, booking and ordering systems, test automation.",
-    "cta": "Get in touch"
+    "cta": "Get in touch",
+    "proof": {
+      "label": "Evidence",
+      "platforms": "11 enterprise web platforms",
+      "pages": "5,600+ pages audited",
+      "tests": "7,100+ test scenarios",
+      "live": "A live system used every day"
+    },
+    "story": {
+      "eyebrow": "01 · Story",
+      "title": "From the classroom to a live system",
+      "ongoing": "today",
+      "related": "Related projects"
+    },
+    "process": {
+      "eyebrow": "05 · How I work",
+      "title": "I start with how the work really runs, not with code",
+      "proof": "Proof"
+    }
   },
   "NotFound": {
     "metaTitle": "Page not found",

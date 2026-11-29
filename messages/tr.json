@@ -33,7 +33,25 @@
     "eyebrow": "Full stack · {location}",
     "title": "İşletmenin nasıl çalıştığını anlayıp <accent>çalışan</accent> yazılıma çeviriyorum.",
     "lead": "{name} · {title}. Web siteleri, yönetim panelleri, randevu ve sipariş sistemleri, test otomasyonu.",
-    "cta": "İletişime geç"
+    "cta": "İletişime geç",
+    "proof": {
+      "label": "Kanıtlar",
+      "platforms": "11 kurumsal web platformu",
+      "pages": "5.600+ sayfa denetimi",
+      "tests": "7.100+ test senaryosu",
+      "live": "Her gün kullanılan bir canlı sistem"
+    },
+    "story": {
+      "eyebrow": "01 · Hikâye",
+      "title": "Okul sırasından canlı sisteme",
+      "ongoing": "bugün",
+      "related": "İlgili projeler"
+    },
+    "process": {
+      "eyebrow": "05 · Çalışma biçimim",
+      "title": "Koda değil, işin nasıl yürüdüğüne bakarak başlarım",
+      "proof": "Kanıt"
+    }
   },
   "NotFound": {
     "metaTitle": "Sayfa bulunamadı",
