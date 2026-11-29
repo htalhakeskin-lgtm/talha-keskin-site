@@ -32,7 +32,9 @@ const csp = [
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
-  "upgrade-insecure-requests",
+  // Only on Vercel (always https). On a local / CI http server WebKit would upgrade the CSS and
+  // JS requests of http://localhost to https and render the page unstyled.
+  ...(process.env.VERCEL ? ["upgrade-insecure-requests"] : []),
 ].join("; ");
 
 const securityHeaders = [
