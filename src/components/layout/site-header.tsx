@@ -9,7 +9,7 @@ import { MobileNav, type NavItem } from "./mobile-nav";
 
 /**
  * Sticky header (PLAN.md §6 "Sabit öğeler"). Solid paper background, 1px rule, no blur (GK-06).
- * Items grow with the slices: Projeler (D-06), Hakkımda + "CV indir" (D-10).
+ * Items grow with the slices: Hakkımda + "CV indir" (D-10).
  */
 export async function SiteHeader() {
   const locale = await getLocale();
@@ -19,6 +19,7 @@ export async function SiteHeader() {
 
   const navItems: NavItem[] = [
     { key: "home", href: "/", label: t("home") },
+    { key: "projects", href: "/projects", label: t("projects") },
     { key: "contact", href: { pathname: "/", hash: "iletisim" }, label: t("contact") },
   ];
 

@@ -33,7 +33,7 @@
     "eyebrow": "Full stack · {location}",
     "title": "İşletmenin nasıl çalıştığını anlayıp <accent>çalışan</accent> yazılıma çeviriyorum.",
     "lead": "{name} · {title}. Web siteleri, yönetim panelleri, randevu ve sipariş sistemleri, test otomasyonu.",
-    "cta": "İletişime geç",
+    "cta": "Projeleri gör",
     "proof": {
       "label": "Kanıtlar",
       "platforms": "11 kurumsal web platformu",
@@ -51,6 +51,18 @@
       "eyebrow": "05 · Çalışma biçimim",
       "title": "Koda değil, işin nasıl yürüdüğüne bakarak başlarım",
       "proof": "Kanıt"
+    },
+    "ctaSecondary": "İletişime geç",
+    "featured": {
+      "eyebrow": "02 · Öne çıkan işler",
+      "title": "Gerçek işletmelerde ve kurumlarda çalışan işler",
+      "all": "Tüm projeler ({count})"
+    },
+    "skills": {
+      "eyebrow": "04 · Yetkinlik haritası",
+      "title": "Kullandığım teknolojiler",
+      "hint": "Bir teknolojiye dokunun; onunla yapılan projeler listelensin.",
+      "projectCount": "{count, plural, one {# proje} other {# proje}}"
     }
   },
   "NotFound": {
@@ -59,5 +71,46 @@
     "title": "Bu sayfa şartnamede yok.",
     "body": "Adres değişmiş ya da yanlış yazılmış olabilir.",
     "back": "Ana sayfaya dön"
+  },
+  "Projects": {
+    "metaTitle": "Projeler",
+    "metaDescription": "Hasan Talha Keskin'in 15 projesi: canlı sistemler, işletme siteleri, randevu ve sipariş sistemleri, masaüstü ve mobil uygulamalar.",
+    "eyebrow": "Projeler",
+    "title": "Yaptığım işler",
+    "intro": "Her projede durum, rol ve teknolojiler yazıyor. Canlı olanları siteden ayrılmadan deneyebilirsiniz.",
+    "filters": "Filtreler",
+    "status": "Durum",
+    "sector": "Sektör",
+    "tech": "Teknoloji",
+    "techMore": "Teknoloji seç ({count})",
+    "clear": "Filtreyi temizle",
+    "count": "{count, plural, one {# proje} other {# proje}}",
+    "emptyTitle": "Bu filtreyle proje yok",
+    "emptyBody": "Bir filtreyi kaldırın ya da hepsini temizleyin.",
+    "techList": "Teknolojiler",
+    "moreTech": "+{count}"
+  },
+  "Project": {
+    "breadcrumb": "Gezinti yolu",
+    "home": "Ana sayfa",
+    "projects": "Projeler",
+    "openSite": "Siteyi aç",
+    "newTab": "(yeni sekmede açılır)",
+    "facts": "Proje bilgileri",
+    "status": "Durum",
+    "year": "Yıl",
+    "role": "Rolüm",
+    "organization": "Kurum",
+    "tech": "Teknolojiler",
+    "overview": "Proje",
+    "highlights": "Ne yaptım",
+    "decisions": "Öne çıkan kararlar",
+    "metrics": "Ölçülenler",
+    "preview": "Önizleme",
+    "noLiveUrl": "Bu projenin herkese açık bir adresi yok; ekran görüntüleri gösteriliyor.",
+    "navigation": "Diğer projeler",
+    "previous": "Önceki proje",
+    "next": "Sonraki proje",
+    "imagesSoon": "Ekran görüntüleri yakında eklenecek."
   }
 }

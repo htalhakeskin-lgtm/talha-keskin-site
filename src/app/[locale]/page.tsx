@@ -2,7 +2,9 @@ import { l, me } from "@content";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
+import { FeaturedWork } from "@/components/home/featured-work";
 import { ProofStrip } from "@/components/home/proof-strip";
+import { SkillsMap } from "@/components/home/skills-map";
 import { Story } from "@/components/home/story";
 import { WorkProcess } from "@/components/home/work-process";
 import { ProfilePhoto } from "@/components/profile-photo";
@@ -12,8 +14,8 @@ import type { AppLocale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/seo";
 
 /**
- * Home page (PLAN.md §11.5): 1 hero · 2 proof strip · 3 story · 7 working process · 8 contact
- * (footer). Featured work + skills map (scenes 4, 6) come with D-06, the preview desk (5) with D-08.
+ * Home page (PLAN.md §11.5): 1 hero · 2 proof strip · 3 story · 4 featured work · 6 skills map ·
+ * 7 working process · 8 contact (footer). The preview desk (scene 5) comes with D-08.
  */
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const locale = (await params).locale as AppLocale;
@@ -53,17 +55,28 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <p className="mt-6 max-w-text text-lg text-muted-foreground">
               {t("lead", { name: me.name, title: l(me.title, locale) })}
             </p>
-            <Link
-              href={{ pathname: "/", hash: "iletisim" }}
-              className="mt-8 inline-flex min-h-11 items-center rounded-md bg-primary px-6 font-medium text-primary-foreground hover:bg-primary/90"
-            >
-              {t("cta")}
-            </Link>
+            {/* GK-14: one primary action, one text-only secondary. */}
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <Link
+                href="/projects"
+                className="inline-flex min-h-11 items-center rounded-md bg-primary px-6 font-medium text-primary-foreground hover:bg-primary/90"
+              >
+                {t("cta")}
+              </Link>
+              <Link
+                href={{ pathname: "/", hash: "iletisim" }}
+                className="inline-flex min-h-11 items-center font-medium underline decoration-border-strong underline-offset-4 hover:decoration-accent"
+              >
+                {t("ctaSecondary")}
+              </Link>
+            </div>
           </div>
         </div>
       </section>
       <ProofStrip />
       <Story />
+      <FeaturedWork />
+      <SkillsMap />
       <WorkProcess />
     </>
   );

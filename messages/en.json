@@ -33,7 +33,7 @@
     "eyebrow": "Full stack · {location}",
     "title": "I learn how a business really works and turn it into <accent>working</accent> software.",
     "lead": "{name} · {title}. Websites, admin panels, booking and ordering systems, test automation.",
-    "cta": "Get in touch",
+    "cta": "See the projects",
     "proof": {
       "label": "Evidence",
       "platforms": "11 enterprise web platforms",
@@ -51,6 +51,18 @@
       "eyebrow": "05 · How I work",
       "title": "I start with how the work really runs, not with code",
       "proof": "Proof"
+    },
+    "ctaSecondary": "Get in touch",
+    "featured": {
+      "eyebrow": "02 · Featured work",
+      "title": "Work running at real businesses and institutions",
+      "all": "All projects ({count})"
+    },
+    "skills": {
+      "eyebrow": "04 · Skills map",
+      "title": "Technologies I use",
+      "hint": "Tap a technology to list the projects built with it.",
+      "projectCount": "{count, plural, one {# project} other {# projects}}"
     }
   },
   "NotFound": {
@@ -59,5 +71,46 @@
     "title": "This page is not in the spec.",
     "body": "The address may have changed or been mistyped.",
     "back": "Back to the home page"
+  },
+  "Projects": {
+    "metaTitle": "Projects",
+    "metaDescription": "15 projects by Hasan Talha Keskin: live systems, business websites, booking and ordering systems, desktop and mobile apps.",
+    "eyebrow": "Projects",
+    "title": "My work",
+    "intro": "Each project shows its status, my role and the stack. Live ones can be tried without leaving the site.",
+    "filters": "Filters",
+    "status": "Status",
+    "sector": "Sector",
+    "tech": "Technology",
+    "techMore": "Choose a technology ({count})",
+    "clear": "Clear filters",
+    "count": "{count, plural, one {# project} other {# projects}}",
+    "emptyTitle": "No project matches this filter",
+    "emptyBody": "Remove a filter or clear them all.",
+    "techList": "Technologies",
+    "moreTech": "+{count}"
+  },
+  "Project": {
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "projects": "Projects",
+    "openSite": "Open the site",
+    "newTab": "(opens in a new tab)",
+    "facts": "Project facts",
+    "status": "Status",
+    "year": "Year",
+    "role": "My role",
+    "organization": "Organisation",
+    "tech": "Technologies",
+    "overview": "Project",
+    "highlights": "What I built",
+    "decisions": "Key decisions",
+    "metrics": "Measured",
+    "preview": "Preview",
+    "noLiveUrl": "This project has no public address; screenshots are shown instead.",
+    "navigation": "Other projects",
+    "previous": "Previous project",
+    "next": "Next project",
+    "imagesSoon": "Screenshots will be added soon."
   }
 }

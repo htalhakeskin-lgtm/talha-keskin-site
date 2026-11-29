@@ -588,6 +588,7 @@ Kapsam dışı maddeler [belgenin sonunda](#kapsam-dışı).
 | K-25 | 2026-11-29 | next-intl 4.16.2; kök yerleşim `src/app/[locale]/layout.tsx` (app/layout yok), dil `next/root-params` ile (setRequestLocale / requestLocale kullanımdan kalktı); geçersiz dil için `dynamicParams = false` (deneysel global-not-found yerine); stil karosu `/tr/stil` | next-intl 4.16 kullanımdan kaldırma uyarıları; Next 16 kök parametreleri |
 | K-26 | 2026-11-29 | İçerik `content/*.ts` (`@content` takma adı), Zod ile yüklemede doğrulanır; deneyim tarihleri yalnızca kaynağın verdiği kesinlikte (yıl ya da yıl-ay); `sharp` doğrudan geliştirme bağımlılığı (Next'in kullandığı 0.35.5; yer tutucu ve görsel manifesti için) | Uydurma tarih göstermemek; görsel betikleri |
 | K-27 | 2026-11-29 | Hero görseli `loading="eager"` + `fetchPriority="high"` (Next 16'da `priority` kullanımdan kalktı); yer tutucular `scripts/gorsel/yer-tutucu.mjs` ile üretildi | BR-IMG-002 |
+| K-28 | 2026-11-29 | D-06 ve D-07 tek PR'da (canlıda detay sayfası olmadan kart bağlantısı 404 vermesin); filtre istemcide, sayfa statik kalır, JS'siz tam liste; filtre modülü Zod'suz (istemci paketi) | GK, performans |
 
 **Değişiklik kaydı:**
 
